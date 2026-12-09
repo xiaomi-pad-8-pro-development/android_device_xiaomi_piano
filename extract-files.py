@@ -393,17 +393,18 @@ module = ExtractUtilsModule(
 )
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2 or not Path(sys.argv[1]).is_dir():
-        raise SystemExit('Supply exactly one offline OS4.0.6.0.XPYCNXM dump directory')
-    source = Path(sys.argv[1])
-    stock_dump = source
-    for line in Path(__file__).with_name('proprietary-files.txt').read_text().splitlines():
-        if not line or line.startswith('#'):
-            continue
-        spec, expected, *_ = line.split('|')
-        name = spec.lstrip('-').split(';')[0].split(':')[0]
-        path = source / name
-        if not path.is_file() or hashlib.sha1(path.read_bytes()).hexdigest() != expected:
-            raise SystemExit(f'Missing or mismatched pinned stock input: {name}')
+    if '--regenerate_makefiles' not in sys.argv:
+        if len(sys.argv) != 2 or not Path(sys.argv[1]).is_dir():
+            raise SystemExit('Supply exactly one offline OS4.0.6.0.XPYCNXM dump directory')
+        source = Path(sys.argv[1])
+        stock_dump = source
+        for line in Path(__file__).with_name('proprietary-files.txt').read_text().splitlines():
+            if not line or line.startswith('#'):
+                continue
+            spec, expected, *_ = line.split('|')
+            name = spec.lstrip('-').split(';')[0].split(':')[0]
+            path = source / name
+            if not path.is_file() or hashlib.sha1(path.read_bytes()).hexdigest() != expected:
+                raise SystemExit(f'Missing or mismatched pinned stock input: {name}')
     utils = ExtractUtils.device(module)
     utils.run()
