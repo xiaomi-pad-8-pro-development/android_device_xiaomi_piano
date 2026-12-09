@@ -513,7 +513,6 @@ on property:vendor.display.lcd_density=640
 
 on init && property:ro.boot.mode=charger
     wait_for_prop vendor.all.modules.ready 1
-    mount_all /vendor/etc/charger_fw_fstab.qti --early
 
 on charger
     start vendor.power_off_alarm
