@@ -14,6 +14,8 @@ TARGET_SCREEN_WIDTH := 3200
 # Inherit from piano device
 $(call inherit-product, device/xiaomi/piano/device.mk)
 
+TARGET_EXCLUDES_AUDIOFX := true
+
 # Release keys, when present.
 $(call inherit-product-if-exists, vendor/lineage-priv/keys/keys.mk)
 

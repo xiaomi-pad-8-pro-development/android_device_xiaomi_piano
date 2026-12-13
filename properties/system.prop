@@ -4,19 +4,9 @@ persist.vendor.cne.feature=1
 # FW Detect
 ro.vendor.qti.va_aosp.support=1
 
-# IMS
-# Keep Qualcomm IMS capabilities exposed even when a carrier is absent from
-# Xiaomi's CarrierConfig overlay. This matches the working sm8550-common setup.
-persist.dbg.volte_avail_ovr=1
-persist.dbg.vt_avail_ovr=1
-persist.dbg.wfc_avail_ovr=1
-
 # Media
 media.aac_51_output_enabled=true
 ro.mediaserver.64b.enable=true
-
-# NFC
-ro.nfc.port=I2C
 
 # WiFi display
 persist.debug.wfd.enable=1

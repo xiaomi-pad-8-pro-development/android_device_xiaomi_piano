@@ -190,7 +190,6 @@
 
 # Ported from the Global 304 vendor and odm policy.
 /(vendor|system/vendor)/bin/ffu                  		u:object_r:ffu_exec:s0
-/(vendor|system/vendor)/bin/minetd u:object_r:minetd_exec:s0
 /(vendor|system/vendor)/bin/ddr_freq                  		u:object_r:ddr_freq_exec:s0
 /(vendor|odm|system/vendor)/etc/charger(/.*)?       u:object_r:batteryantiaging_cfg_file:s0
 /(odm|vendor/odm|vendor|system/vendor)/bin/ntag_tool           u:object_r:vendor_ntagtool_exec:s0
@@ -217,7 +216,6 @@
 /dev/nanodev0                                                                                      u:object_r:nano_device:s0
 /dev/nxp-ntag                                    u:object_r:ntag_device:s0
 /dev/socket/miwild u:object_r:miwild_socket:s0
-/dev/socket/minetd u:object_r:minetd_socket:s0
 /dev/block/by-name/ffu                             u:object_r:ffu_partition:s0
 /dev/block/by-name/mem                             u:object_r:mem_partition:s0
 /dev/block/by-name/gsort                                            u:object_r:gsort_block_device:s0

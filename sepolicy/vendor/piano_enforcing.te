@@ -52,9 +52,6 @@ dontaudit kernel { system_bootstrap_lib_file system_dlkm_file }:dir getattr;
 dontaudit kernel system_bootstrap_lib_file:file getattr;
 dontaudit init debugfs_bootreceiver_tracing:dir { add_name write };
 dontaudit system_server sysfs:file { getattr open read };
-dontaudit netutils_wrapper minetd:fd use;
-dontaudit netutils_wrapper minetd:fifo_file write;
-dontaudit netutils_wrapper minetd:unix_stream_socket { read write };
 
 # vendor_init inspects the Xiaomi event device during boot.
 allow vendor_init miev_device:chr_file getattr;

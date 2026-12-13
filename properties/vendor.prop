@@ -113,7 +113,7 @@ persist.vendor.dpm.vndr.feature=0
 drm.service.enabled=true
 vendor.wv.oemcrypto.debug.enable_hlos_data_path=true
 
-# Fingerprint: power-button sensor
+# Perfd
 ro.vendor.extension_library=libqti-perfd-client.so
 
 # FUSE
@@ -156,7 +156,6 @@ media.stagefright.enable-qcp=true
 media.stagefright.enable-fma2dp=true
 media.stagefright.enable-scan=true
 media.stagefright.thumbnail.prefer_hw_codecs=true
-ro.mediaserver.64b.enable=true
 vendor.media.omx=0
 
 # QCOM
@@ -164,9 +163,6 @@ ro.soc.manufacturer=QTI
 
 # QCOMsysD
 persist.vendor.qcomsysd.enabled=1
-
-# QCOM Fingerprint
-persist.vendor.qfp=true
 
 # Radio
 keyguard.no_require_sim=true

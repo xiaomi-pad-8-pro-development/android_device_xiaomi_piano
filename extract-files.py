@@ -221,7 +221,6 @@ blob_fixups: blob_fixups_user_type = {
         ),
      (
        'odm/bin/hw/vendor.xiaomi.hw.touchfeature-service',
-       'odm/lib64/hw/displayfeature.default.so',
        'odm/lib64/libadaptivehdr.so',
        'odm/lib64/libcolortempmode.so',
        'odm/lib64/libdither.so',
