@@ -1,0 +1,12 @@
+type piano_pen_pressure, domain;
+type piano_pen_pressure_exec, exec_type, file_type, vendor_file_type;
+init_daemon_domain(piano_pen_pressure)
+binder_use(piano_pen_pressure)
+
+hal_client_domain(piano_pen_pressure, hal_touchfeature_xiaomi)
+
+# Read-only access to Focus Pen Pro hidraw nodes and sysfs HID identity links.
+allow piano_pen_pressure hidraw_device:chr_file { getattr open read };
+allow piano_pen_pressure sysfs:dir r_dir_perms;
+allow piano_pen_pressure sysfs:lnk_file read;
+allow piano_pen_pressure self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;

@@ -36,6 +36,7 @@ AB_OTA_POSTINSTALL_CONFIG += \
 PRODUCT_PACKAGES += \
     checkpoint_gc \
     piano-battery-health \
+    piano-pen-pressure \
     piano-thermald \
     otapreopt_script
 

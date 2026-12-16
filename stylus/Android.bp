@@ -1,0 +1,15 @@
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "piano-pen-pressure",
+    init_rc: ["piano-pen-pressure.rc"],
+    vendor: true,
+    srcs: ["piano-pen-pressure.cpp"],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+    ],
+}

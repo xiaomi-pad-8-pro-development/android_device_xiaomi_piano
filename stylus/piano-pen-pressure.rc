@@ -1,0 +1,6 @@
+# Forward Focus Pen Pro HID pressure reports to TouchFeature HAL without
+# granting hidraw access to system_app.
+service piano-pen-pressure /vendor/bin/piano-pen-pressure
+    class late_start
+    user system
+    group system
