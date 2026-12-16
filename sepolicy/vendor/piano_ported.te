@@ -26,9 +26,6 @@ type hal_miwillservice_service, service_manager_type;
 type hal_videoservice_default, domain, mlstrustedsubject;
 type hal_videoservice_default_exec, exec_type, file_type, vendor_file_type;
 type mem_partition, dev_type;
-type minetd, domain;
-type minetd_exec, exec_type, file_type, vendor_file_type;
-type minetd_socket, file_type;
 type miperf_data_file, data_file_type, file_type;
 type miwild, domain;
 type miwild_socket, file_type;
@@ -48,7 +45,6 @@ vendor_restricted_prop(vendor_ffu_prop)
 type vendor_hal_fingerprint_dtool1_service, service_manager_type;
 type vendor_hal_fingerprint_hwservice_xiaomi, hwservice_manager_type;
 type vendor_mfp-daemon, domain;
-vendor_restricted_prop(vendor_minetd_prop)
 vendor_restricted_prop(vendor_miwild_prop)
 type vendor_ntagtool, domain;
 type vendor_ntagtool_exec, exec_type, file_type, vendor_file_type;
@@ -65,7 +61,6 @@ init_daemon_domain(hal_minetaidlservice_default)
 init_daemon_domain(hal_miperf_default)
 init_daemon_domain(hal_miwillservice_default)
 init_daemon_domain(hal_videoservice_default)
-init_daemon_domain(minetd)
 init_daemon_domain(nanoapp_aidl)
 init_daemon_domain(vendor_dtool)
 init_daemon_domain(vendor_ntagtool)
@@ -265,39 +260,18 @@ allow hal_miwillservice_default vendor_miwild_prop:file { read getattr map open 
 allow hal_miwillservice_default miwild_socket:sock_file { read write getattr unlink };
 allow hal_miwillservice_default miwild:unix_stream_socket { connectto };
 allow hal_miwillservice_default socket_device:sock_file { write };
-allow hal_miwillservice_default minetd:unix_stream_socket { connectto };
 allow hal_minetaidlservice_default hal_minetaidlservice_default_exec:file { read getattr map execute open entrypoint };
 allow hal_minetaidlservice_default property_socket:sock_file { write };
 allow hal_minetaidlservice_default init:unix_stream_socket { connectto };
-allow hal_minetaidlservice_default vendor_minetd_prop:property_service { set };
-allow hal_minetaidlservice_default vendor_minetd_prop:file { read getattr map open };
-allow hal_minetaidlservice_default minetd_socket:sock_file { read write getattr unlink };
-allow hal_minetaidlservice_default minetd:unix_stream_socket { connectto };
 allow hal_minetaidlservice_default socket_device:sock_file { write };
 allow hal_minetaidlservice_default system_app:binder { call };
 allow hal_minetaidlservice_default system_server:binder { call };
-allow minetd minetd_exec:file { read getattr map execute open entrypoint };
-allow minetd property_socket:sock_file { write };
-allow minetd init:unix_stream_socket { connectto };
-allow minetd vendor_minetd_prop:property_service { set };
-allow minetd vendor_minetd_prop:file { read getattr map open };
-allow minetd self:netlink_generic_socket { read write create getattr bind setopt };
-allow minetd self:netlink_route_socket { nlmsg_write };
-allow minetd socket_device:dir { write remove_name };
-allow minetd self:capability { net_admin };
-allow minetd minetd_socket:sock_file { unlink };
-allow minetd socket_device:dir { add_name };
-allow minetd socket_device:sock_file { create setattr unlink };
-allow minetd vendor_shell_exec:file { execute_no_trans };
 allow hal_minetaidlservice_default vendor_system_prop:file { read getattr map open };
 allow hal_minetaidlservice_default vendor_wlan_chip_prop:file { read getattr map open };
 allow hal_minetaidlservice_default vendor_shell_exec:file { read getattr map execute open };
 allow hal_minetaidlservice_default hal_minetaidlservice_sub:process { transition };
 allow hal_minetaidlservice_default hal_minetaidlservice_sub:process { siginh rlimitinh };
 type_transition hal_minetaidlservice_default vendor_shell_exec:process hal_minetaidlservice_sub;
-allow minetd vendor_wlan_chip_prop:file { read getattr map open };
-allow minetd self:capability { net_raw };
-allow minetd self:packet_socket { read create bind setopt shutdown };
 
 # Battery anti-aging writes charge limits through the smart charge
 # device.

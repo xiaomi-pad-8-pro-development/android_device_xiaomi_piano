@@ -59,6 +59,7 @@ std::optional<std::string> Base64Decode(const std::string& in) {
     // EVP_DecodeBlock counts '=' padding as zero bytes.
     size_t pad = 0;
     for (auto it = in.rbegin(); it != in.rend() && *it == '='; ++it) pad++;
+    if (pad > static_cast<size_t>(n)) return std::nullopt;
     out.resize(n - pad);
     return out;
 }
@@ -111,8 +112,10 @@ std::optional<Json::Value> LoadConfig() {
 std::optional<int> ReadInt(const std::string& path) {
     std::string s;
     if (path.empty() || !ReadFileToString(path, &s)) return std::nullopt;
+    std::string trimmed = Trim(s);
+    if (trimmed.empty()) return std::nullopt;
     char* end = nullptr;
-    long v = strtol(Trim(s).c_str(), &end, 10);
+    long v = strtol(trimmed.c_str(), &end, 10);
     if (end == nullptr || *end != '\0') return std::nullopt;
     return static_cast<int>(v);
 }

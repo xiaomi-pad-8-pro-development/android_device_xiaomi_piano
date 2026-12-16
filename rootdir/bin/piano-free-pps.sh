@@ -50,7 +50,11 @@ while [ "$(getprop persist.vendor.piano.free_pps)" != 0 ]; do
         esac
         ;;
     *)
-        [ "$(cat /sys/class/power_supply/usb/online 2>/dev/null)" = 1 ] || state=idle
+        if [ "$(cat /sys/class/power_supply/usb/online 2>/dev/null)" != 1 ]; then
+            state=idle
+            sleep 15
+            continue
+        fi
         ;;
     esac
     sleep 2
