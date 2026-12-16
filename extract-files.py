@@ -343,13 +343,14 @@ blob_fixups: blob_fixups_user_type = {
     'odm/etc/audio_policy_engine_product_strategies_mi.xml': blob_fixup()
         .regex_replace(r' +<Attributes> <Usage value="AUDIO_USAGE_BLUETOOTH_SCO"/> </Attributes>\n', ''),
     # MIUI device categories are unknown to AOSP. The MIUI media index runs to
-    # 150; AOSP stops at 100, so map the speaker curve onto 0-100 and keep the
-    # stock maximum (-0.3 dB) at the top of the range.
+    # 150 (15 steps x 10); AOSP runs 0-100, so scale all 15 speaker curve points
+    # proportionally (round(i * 100 / 150)) instead of dropping 110..140.
     'odm/etc/audio_policy_engine_stream_volumes_mi.xml': blob_fixup()
         .regex_replace(r'[ \t]*<volume deviceCategory="DEVICE_CATEGORY_(?:USB|A2DP|HEADSET_CE|HEADSET_SPATIALIZER_CE)[A-Z0-9_]*" ref="[^"]*"/>\n', '')
         .regex_replace(r'(?s)[ \t]*<volume deviceCategory="DEVICE_CATEGORY_(?:USB|A2DP|HEADSET_CE|HEADSET_SPATIALIZER_CE)[A-Z0-9_]*">\n.*?</volume>\n', '')
-        .regex_replace(r'<point>60,-2950</point>\n( +)<point>70,-2600</point>\n +<point>80,-2250</point>\n +<point>90,-1900</point>\n +<point>100,-1550</point>\n +<point>110,-1200</point>\n +<point>120,-850</point>\n +<point>130,-550</point>\n +<point>140,-250</point>\n +<point>150,-30</point>',
-                       r'<point>59,-2950</point>\n\1<point>69,-2600</point>\n\1<point>79,-2250</point>\n\1<point>89,-1900</point>\n\1<point>99,-1550</point>\n\1<point>100,-30</point>'),
+        .regex_replace(
+            r'<point>7,-6000</point>\n( +)<point>10,-5800</point>\n +<point>20,-4700</point>\n +<point>30,-3950</point>\n +<point>40,-3650</point>\n +<point>50,-3300</point>\n +<point>60,-2950</point>\n +<point>70,-2600</point>\n +<point>80,-2250</point>\n +<point>90,-1900</point>\n +<point>100,-1550</point>\n +<point>110,-1200</point>\n +<point>120,-850</point>\n +<point>130,-550</point>\n +<point>140,-250</point>\n +<point>150,-30</point>',
+            r'<point>5,-6000</point>\n\1<point>7,-5800</point>\n\1<point>13,-4700</point>\n\1<point>20,-3950</point>\n\1<point>27,-3650</point>\n\1<point>33,-3300</point>\n\1<point>40,-2950</point>\n\1<point>47,-2600</point>\n\1<point>53,-2250</point>\n\1<point>60,-1900</point>\n\1<point>67,-1550</point>\n\1<point>73,-1200</point>\n\1<point>80,-850</point>\n\1<point>87,-550</point>\n\1<point>93,-250</point>\n\1<point>100,-30</point>'),
     # Stock libprocessgroup exports SetTaskProfiles wrappers Android 16 dropped.
     'vendor/lib64/libcameraopt.so': blob_fixup().add_needed('libprocessgroup_shim.so'),
     # Stock ships these with a malformed declaration ('<?xml=version').
