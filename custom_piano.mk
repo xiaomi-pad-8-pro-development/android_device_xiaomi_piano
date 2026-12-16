@@ -7,6 +7,10 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
 
+# Set before vendor/custom inherits vendor/pixel-style so Setup Wizard
+# unlocks rotation natively without patching vendor/pixel-style.
+PRODUCT_CHARACTERISTICS := tablet
+
 # Inherit some common PixelOS stuff.
 $(call inherit-product, vendor/custom/config/common_full_tablet_wifionly.mk)
 TARGET_SCREEN_WIDTH := 3200
