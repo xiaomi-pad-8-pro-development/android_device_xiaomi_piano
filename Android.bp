@@ -30,6 +30,20 @@ install_symlink {
     symlink_target: "/vendor/etc/wifi/peach_v2/WCNSS_qcom_cfg.ini",
 }
 
+install_symlink {
+    name: "firmware_wlan_bd_o8_symlink",
+    device_specific: true,
+    installed_location: "firmware/o8/peach/bd_o8.elf",
+    symlink_target: "/vendor/firmware_mnt/image/peach/bd_p81.elf",
+}
+
+install_symlink {
+    name: "firmware_wlan_bd_o8gl_symlink",
+    device_specific: true,
+    installed_location: "firmware/o8/peach/bd_o8gl.elf",
+    symlink_target: "/vendor/firmware_mnt/image/peach/bd_p81.elf",
+}
+
 mkdir {
     name: "product_vm-system_mountpoint",
     dir: "vm-system",

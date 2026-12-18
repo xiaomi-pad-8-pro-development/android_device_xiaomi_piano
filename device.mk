@@ -487,6 +487,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
     firmware_WCNSS_qcom_cfg.ini_symlink \
+    firmware_wlan_bd_o8_symlink \
+    firmware_wlan_bd_o8gl_symlink \
     firmware_wlan_mac.bin_symlink \
     firmware_wlanmdsp.otaupdate_symlink \
     hostapd \
