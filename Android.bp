@@ -41,7 +41,7 @@ install_symlink {
     name: "firmware_wlan_bd_o8gl_symlink",
     device_specific: true,
     installed_location: "firmware/o8/peach/bd_o8gl.elf",
-    symlink_target: "/vendor/firmware_mnt/image/peach/bd_p81.elf",
+    symlink_target: "/vendor/firmware_mnt/image/peach/bd_p81gl.elf",
 }
 
 mkdir {
