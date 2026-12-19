@@ -302,6 +302,8 @@ blob_fixups: blob_fixups_user_type = {
         ),
     (
        'vendor/lib64/hw/libaudioeffecthal.qti.so',
+       # Keep Global libxlog on the same stock tinyxml2 as the audio HAL.
+       'vendor/lib64/libxlog.so',
     ): blob_fixup()
         .binary_regex_replace(b'libtinyxml2.so\\0', b'libtinyxmlQ.so\\0'),
     (
@@ -394,17 +396,37 @@ module = ExtractUtilsModule(
 
 if __name__ == '__main__':
     if '--regenerate_makefiles' not in sys.argv:
-        if len(sys.argv) != 2 or not Path(sys.argv[1]).is_dir():
-            raise SystemExit('Supply exactly one offline OS4.0.6.0.XPYCNXM dump directory')
-        source = Path(sys.argv[1])
-        stock_dump = source
-        for line in Path(__file__).with_name('proprietary-files.txt').read_text().splitlines():
-            if not line or line.startswith('#'):
-                continue
-            spec, expected, *_ = line.split('|')
-            name = spec.lstrip('-').split(';')[0].split(':')[0]
-            path = source / name
-            if not path.is_file() or hashlib.sha1(path.read_bytes()).hexdigest() != expected:
-                raise SystemExit(f'Missing or mismatched pinned stock input: {name}')
+        args = sys.argv[1:]
+        refresh = args[:1] == ['--kang']
+        if refresh:
+            args = args[1:]
+        if len(args) != 1 or not Path(args[0]).is_dir():
+            raise SystemExit('Supply exactly one offline OS4.0.1.0.XPYMIXM dump directory')
+        stock_dump = Path(args[0])
+        if refresh:
+            # Only repin a matching Global release. The updater sets the version
+            # in the firmware list after checking the downloaded archive.
+            firmware = Path(__file__).with_name('proprietary-firmware.txt')
+            release = re.search(r'OS[0-9.]+\.XPYMIXM', firmware.read_text().splitlines()[0])
+            product = (stock_dump / 'product/etc/build.prop').read_text().splitlines()
+            odm = (stock_dump / 'odm/etc/build.prop').read_text().splitlines()
+            vendor = (stock_dump / 'vendor/build.prop').read_text().splitlines()
+            if not release or 'ro.product.odm.name=piano_global' not in odm:
+                raise SystemExit('Expected a piano_global dump')
+            # The vendor build number omits the final XM suffix.
+            if (f'ro.product.build.version.incremental={release[0]}' not in product or
+                    f'ro.vendor.build.version.incremental={release[0][:-2]}' not in vendor):
+                raise SystemExit('Global firmware and dump versions differ')
+        for filename in ('proprietary-files.txt', 'proprietary-firmware.txt'):
+            for line in Path(__file__).with_name(filename).read_text().splitlines():
+                if not line or line.startswith('#'):
+                    continue
+                spec, expected, *_ = line.split('|')
+                name = spec.lstrip('-').split(';')[0].split(':')[0]
+                path = stock_dump / name
+                if not path.is_file():
+                    raise SystemExit(f'Missing stock input: {name}')
+                if not refresh and hashlib.sha1(path.read_bytes()).hexdigest() != expected:
+                    raise SystemExit(f'Mismatched pinned stock input: {name}')
     utils = ExtractUtils.device(module)
     utils.run()

@@ -1,6 +1,6 @@
 name: HyperOS update
 
-# Checks for a new piano HyperOS China stable release. When one is out, it
+# Checks for a new piano HyperOS Global stable release. When one is out, it
 # extracts the blobs and firmware and opens a pull request in this repository
 # and in the vendor repository.
 

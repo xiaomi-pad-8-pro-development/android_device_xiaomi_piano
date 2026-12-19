@@ -4,7 +4,10 @@
 | --- | --- |
 | Path | `device/xiaomi/piano` |
 | Android | 17 |
-| Firmware | HyperOS 4 China `OS4.0.6.0.XPYCNXM`, shipped in the ROM (the vendor tree needs Git LFS) |
+| Firmware | HyperOS 4 Global `OS4.0.1.0.XPYMIXM`, shipped in the ROM (the vendor tree needs Git LFS) |
+
+The [Global firmware notes](docs/GLOBAL_FIRMWARE.md) cover the source package,
+extraction checks and China hardware compatibility.
 
 ## Needs
 
