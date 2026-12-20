@@ -568,51 +568,6 @@ on property:sys.shutdown.requested=*
 #on property:vold.decrypt=trigger_restart_framework
 #   start vendor.cnss_diag
 
-# enable root version wlan log
-on property:ro.debuggable=1 && property:persist.vendor.performance.disable.wlan_logs=
-    start vendor.cnss_diag
-    start vendor.tcpdump
-
-# adapt tcpdump and cnss_diag
-service vendor.cnss_diag /system/vendor/bin/cnss_diag -q -f -t HELIUM
-   class main
-   user system
-   group system wifi inet sdcard_rw media_rw diag
-   disabled
-   oneshot
-
-on property:persist.vendor.cnss_diag.enable=true
-    start vendor.cnss_diag
-
-on property:persist.vendor.cnss_diag.enable=false
-    stop vendor.cnss_diag
-
-service vendor.tcpdump.mon /vendor/bin/tcpdump -i mon.wlan0 -W 3 -C 5 -s 304 -w /data/vendor/wlan_logs/tcpdump_mon.pcap -Z system
-    class main
-    user root
-    group root wifi
-    disabled
-    oneshot
-
-on property:vendor.wifi.mon.enable=true
-    start vendor.tcpdump.mon
-
-on property:vendor.wifi.mon.enable=false
-    stop vendor.tcpdump.mon
-
-service vendor.tcpdump /vendor/bin/tcpdump -i any -W 3 -C 5 -s 134 -w /data/vendor/wlan_logs/tcpdump.pcap -Z system "!ether[0:2]=0x0000"
-    class main
-    user root
-    group root wifi
-    disabled
-    oneshot
-
-on property:persist.vendor.tcpdump.enable=true
-    start vendor.tcpdump
-
-on property:persist.vendor.tcpdump.enable=false
-    stop vendor.tcpdump
-
 service vendor.nv_mac /vendor/bin/nv_mac
    class late_start
    user system
@@ -622,59 +577,6 @@ service vendor.nv_mac /vendor/bin/nv_mac
 on early-boot && property:persist.vendor.pcie.boot_option=*
     write /sys/bus/platform/devices/1c00000.qcom,pcie/debug/boot_option ${persist.vendor.pcie.boot_option}
     write /sys/bus/platform/devices/1c08000.qcom,pcie/debug/boot_option ${persist.vendor.pcie.boot_option}
-
-service fatal_err_check /vendor/bin/check_fatal_err.sh
-    class late_start
-    user root
-    group root
-    oneshot
-
-on property:vendor.bluetooth.startwdsdaemon=true
-    start vendor.bt_wdsdaemon
-on property:vendor.bluetooth.startwdsdaemon=false
-    stop vendor.bt_wdsdaemon
-service vendor.bt_wdsdaemon /system/vendor/bin/wdsdaemon -su
-    class late_start
-    user root
-    group bluetooth diag system wakelock
-    disabled
-    oneshot
-
-# adapt wifi cit tool
-service vendor.sniffer /vendor/bin/tcpdump -i wlan0 -w /data/vendor/wlan_logs/sniffer.pcap -Z system
-    class main
-    user root
-    group root wifi
-    disabled
-    oneshot
-
-service vendor.sniffer.circular /vendor/bin/tcpdump -i wlan0 -W 3 -C 300 -w /data/vendor/wlan_logs/sniffer.pcap -Z system
-    class main
-    user root
-    group root wifi
-    disabled
-    oneshot
-
-# on property:sys.user.0.ce_available=true
-#     start vendor.tcpdump
-
-on property:vendor.hardware.wlan.runtcpdump=stop
-     stop vendor.tcpdump
-
-on property:vendor.hardware.wlan.runtcpdump=start
-     start vendor.tcpdump
-
-on property:vendor.hardware.wlan.runsniffer=stop
-     stop vendor.sniffer
-
-on property:vendor.hardware.wlan.runsniffer=start
-     start vendor.sniffer
-
-on property:vendor.hardware.wlan.runsniffer.circular=stop
-    stop vendor.sniffer.circular
-
-on property:vendor.hardware.wlan.runsniffer.circular=start
-    start vendor.sniffer.circular
 
 # Enable WLAN SSR recovery
 on property:persist.vendor.ssr.restart_level=ALL_ENABLE
@@ -729,23 +631,3 @@ on property:sys.boot_completed=1
     wait /sys/class/thermal/thermal_message/boot_complete
     write /sys/class/thermal/thermal_message/boot_complete 2
 
-service mi-serial-sh /odm/bin/init.mi.serial.sh
-    class late_start
-    user root
-    group root system radio
-    disabled
-    oneshot
-
-on post-fs && property:ro.product.device=yupei
-    start mi-serial-sh
-on property:ro.product.device=yupei && property:ro.vendor.ril.oem.sno=*
-    setprop ro.ril.oem.sno ${ro.vendor.ril.oem.sno}
-on property:ro.product.device=yupei && property:ro.vendor.ril.oem.psno=*
-    setprop ro.ril.oem.psno ${ro.vendor.ril.oem.psno}
-
-on post-fs && property:ro.product.device=piano
-    start mi-serial-sh
-on property:ro.product.device=piano && property:ro.vendor.ril.oem.sno=*
-    setprop ro.ril.oem.sno ${ro.vendor.ril.oem.sno}
-on property:ro.product.device=piano && property:ro.vendor.ril.oem.psno=*
-    setprop ro.ril.oem.psno ${ro.vendor.ril.oem.psno}
