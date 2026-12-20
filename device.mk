@@ -154,6 +154,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display/display_settings.xml:$(TARGET_COPY_OUT_VENDOR)/etc/display_settings.xml
 
+# Brightness and HDR of the two panels. The IDs come from the panel names,
+# "xiaomi p81 42" (42_02_0a) and "xiaomi p81 35" (35_02_0b).
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/display/displayconfig_piano.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/displayconfig/display_id_4630946988573919123.xml \
+    $(LOCAL_PATH)/configs/display/displayconfig_piano.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/displayconfig/display_id_4630947192003572371.xml
+
 # Dolby
 PRODUCT_PACKAGES += \
     DolbyManager
