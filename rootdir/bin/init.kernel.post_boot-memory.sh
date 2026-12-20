@@ -103,16 +103,8 @@ function configure_read_ahead_kb_values() {
 
 function configure_thp()
 {
-	## Goal is to allow all allocations to use THP whilst minimizing allocaiton delays
-	# Allow all eligibe page faults to use THP
-	ProductName=`getprop ro.product.product.name`
-	if [ "$ProductName" == "haotian" ] || [ "$ProductName" == "dada" ] || [ "$ProductName" == "miro" ] || [ "$ProductName" == "bixi" ] ; then
-		echo never > /sys/kernel/mm/transparent_hugepage/enabled
-	elif [[ "$ProductName" == *onyx* || "$ProductName" == *luming* ]]; then
-		echo never > /sys/kernel/mm/transparent_hugepage/enabled
-	else
-		echo always > /sys/kernel/mm/transparent_hugepage/enabled
-	fi
+	# Disable all eligibe page faults to use THP
+	echo never > /sys/kernel/mm/transparent_hugepage/enabled
 	# Prevent page faults on THP-elgible VMAs from causing reclaim or compaction
 	echo never > /sys/kernel/mm/transparent_hugepage/defrag
 
