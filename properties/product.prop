@@ -3,7 +3,6 @@
 # The similarly named Qualcomm vendor property controls only the offload path.
 persist.bluetooth.a2dp_aac.vbr_supported=true
 persist.bluetooth.opus.enabled=true
-persist.bluetooth.disable.mihc=false
 persist.vendor.qcom.bluetooth.aptxadaptiver2_2_support=true
 persist.vendor.qcom.bluetooth.aptx_adaptive_le.enabled=true
 # Query the Audio HAL for per-ASE vendor codec configurations.
