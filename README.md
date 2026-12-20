@@ -17,8 +17,9 @@ extraction checks and China hardware compatibility.
 | `vendor/xiaomi/piano` | [vendor](https://github.com/xiaomi-pad-8-pro-development/android_vendor_xiaomi_piano) |
 | `hardware/xiaomi` | [LineageOS](https://github.com/LineageOS/android_hardware_xiaomi) |
 | `hardware/qcom-caf/thermal` | [thermal HAL](https://github.com/xiaomi-pad-8-pro-development/android_hardware_qcom_thermal) |
+| `device/xiaomi/piano-patches` | [ROM patches and PAL extensions](https://github.com/xiaomi-pad-8-pro-development/android_device_xiaomi_piano-patches) |
 
-All of these come from `piano.xml`. Optional trees from [local_manifests](https://github.com/xiaomi-pad-8-pro-development/local_manifests) are picked up when synced.
+Keep both `piano.xml` and `piano-patches.xml` in the local manifests directory. Optional trees from [local_manifests](https://github.com/xiaomi-pad-8-pro-development/local_manifests) are picked up when synced.
 
 ## Build
 

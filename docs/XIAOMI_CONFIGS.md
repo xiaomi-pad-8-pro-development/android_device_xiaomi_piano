@@ -55,17 +55,17 @@ JSON gave the same length and checksum):
 For 121 cycles (index 2, CN battery) the counts are 2/9/2/2/0/0 and the buffer
 is 496 bytes with checksum 12642.
 
-The reconstructed `struct smart_basp_header` in our 6.12 mca driver orders the
-first three fields `type, total_len, checksum` and sums from byte 4 including
-the checksum field, so it rejects every buffer ("Invalid total_len: 0"). On
-this ROM the stock service is also blocked by SELinux from its persist
-folder.
+The 6.6 kernel source now reads the same nine words and checks the complete
+table before dispatching it. Rebuild the kernel modules together and update
+the matching kernel prebuilts. A device-tree update alone cannot replace
+the driver. Verify driver acceptance on hardware before relying on the
+cycle-based limits. The service preserves the stock voltage and current
+tables.
 
-Status: replaced by `piano-battery-health` (`battery/`). It decrypts the
-stock rules, applies LowSoh-FvDown, and sends the BasedOnCC table at boot and
-whenever the cycle count bucket changes. A host build of its packer gives
-496 bytes and checksum 12642 for the case above, the same as the stock
-service. The tables only take effect with the fixed mca driver header.
+Run `python3 tools/check_piano_basp.py KERNEL_SOURCE DECODED_PIANO_JSON`
+to compile the kernel validator on the host and replay the CN and GL
+tables from a decoded Piano configuration. The host check does not issue
+any device commands.
 
 ## mi_thermald
 

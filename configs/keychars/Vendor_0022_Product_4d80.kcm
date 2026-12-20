@@ -1,5 +1,9 @@
 type FULL
 
+key BUTTON_6 {
+    base:                               none
+}
+
 key BUTTON_7 {
     base:                               none
 }

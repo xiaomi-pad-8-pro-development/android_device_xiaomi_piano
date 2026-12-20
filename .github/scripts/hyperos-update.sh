@@ -63,7 +63,9 @@ if [ "$DRY_RUN" != true ] && git -C "$DEV" ls-remote --exit-code origin "refs/he
 fi
 
 # Room for the 10 GB package plus the unpacked partitions.
-sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost
+if [[ ${RUNNER_ENVIRONMENT:-} == github-hosted ]]; then
+    sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost
+fi
 sudo apt-get -qq update
 sudo apt-get -qq install -y erofs-utils aria2 git-lfs >/dev/null
 df -h "$ROOT" | tail -1
@@ -134,9 +136,9 @@ sed -i "s/^VENDOR_SECURITY_PATCH := .*/VENDOR_SECURITY_PATCH := $SPL/;s/^BOOT_SE
 (cd "$DEV" && PYTHONPATH=../../../tools/extract-utils python3 ./extract-files.py --kang "$WORK/dump") > "$WORK/extract.log" 2>&1 \
     || { tail -40 "$WORK/extract.log"; exit 1; }
 
-# Keep regenerated dependencies in sync with the new binaries.
-# Restore only tracked extras outside the extraction lists.
-git -C "$VEN" ls-files -d -z | xargs -0 -r git -C "$VEN" checkout --
+# Check the generated tree before restoring anything. Restoring deleted
+# blobs from Git could hide failed extraction or reintroduce obsolete HALs.
+python3 "$DEV/tools/check_piano_vendor.py" "$VEN" --dump "$WORK/dump" --boot "$WORK/images/boot.img"
 
 {
     echo "HyperOS Global \`$current\` to \`$VERSION\`, from [the tracker]($URL)."
@@ -148,7 +150,7 @@ git -C "$VEN" ls-files -d -z | xargs -0 -r git -C "$VEN" checkout --
     echo "Build and boot-test before merging. Check that \`BOOT_SECURITY_PATCH\` matches the stock boot image, and rebuild recovery so decryption keeps working."
 } > "$WORK/summary.md"
 cat "$WORK/summary.md"
-git -C "$DEV" status --short | head -20
+git -C "$DEV" status --short | sed -n '1,20p'
 git -C "$VEN" status --short | wc -l
 
 [ "$DRY_RUN" = true ] && { echo "Dry run: no pull requests."; exit 0; }

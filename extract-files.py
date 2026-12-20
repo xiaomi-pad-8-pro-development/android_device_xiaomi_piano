@@ -9,6 +9,8 @@ import re
 import sys
 from pathlib import Path
 
+from piano_mixer import merge_mixer_paths
+
 import extract_utils.tools
 from extract_utils.fixups import flatten_fixups
 from extract_utils.fixups_blob import (
@@ -58,34 +60,12 @@ def camera_libui_runpath(ctx, file, file_path, *args, **kwargs):
 MIXER_OVERLAY = 'odm/etc/audio/sku_sun/mixer_paths_overlay_static.xml'
 stock_dump = Path('.')
 
-_MIXER_PATH = r'(?ms)^[ \t]*<path name="{}">\n(.*?)^[ \t]*</path>'
-_XML_COMMENT = re.compile(r'(?s)<!--.*?-->')
-
-
-def merge_mixer_paths(base: str, overlay: str) -> tuple[str, int, int]:
-    # Stock libaudioroute_ext loads the static overlay alongside the common
-    # mixer_paths and uses each overlay path in place of the common one.
-    # Source PAL reads only mixer_paths_<card>.xml, so fold it in here.
-    # Blank comments (keeping offsets) so commented-out paths never match.
-    blank = lambda t: _XML_COMMENT.sub(lambda c: ' ' * len(c.group(0)), t)
-    replaced = added = 0
-    for m in re.finditer(_MIXER_PATH.format('([^"]+)'), blank(overlay)):
-        name, body = m.group(1), overlay[m.start(2):m.end(2)]
-        s = re.search(_MIXER_PATH.format(re.escape(name)), blank(base))
-        if s:
-            base = base[:s.start(1)] + body + base[s.end(1):]
-            replaced += 1
-        else:
-            base = base.replace('</mixer>', f'    <path name="{name}">\n{body}    </path>\n\n</mixer>', 1)
-            added += 1
-    return base, replaced, added
-
 
 def mixer_paths_overlay(ctx, file, file_path, *args, **kwargs):
     overlay = (stock_dump / MIXER_OVERLAY).read_text(encoding='iso-8859-1')
     with open(file_path, encoding='iso-8859-1', newline='') as f:
         base = f.read()
-    base, _, _ = merge_mixer_paths(base, overlay)
+    base = merge_mixer_paths(base, overlay)
     with open(file_path, 'w', encoding='iso-8859-1', newline='') as f:
         f.write(base)
 
@@ -144,7 +124,13 @@ blob_fixups: blob_fixups_user_type = {
             r'(service vendor\.nicmd [^\n]*\n)',
             r'\1    user root\n'
         ),
+    # Keep WLAN early-boot writes and the touch HAL. Neither the missing
+    # Wi-Fi QoS daemon nor Xiaomi's root touch diagnostics ship in this ROM.
+    'vendor/etc/init/init.vendor.wlan.rc': blob_fixup()
+        .regex_replace(r'(?m)^\nservice wifi_qos_daemon /vendor/bin/wifi_qos_daemon\n(?:[ \t]+.*\n?)+', ''),
     'odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc': blob_fixup()
+        .regex_replace(r'(?m)^    chmod 0666 /dev/xiaomi-touch$', '    chmod 0660 /dev/xiaomi-touch')
+        .regex_replace(r'(?m)^service toucheventcheck /odm/bin/toucheventcheck\n(?:[ \t]+.*\n?)+', '')
         .regex_replace(
             r'(service touch-kmsg-init-sh [^\n]*\n)',
             r'\1    user root\n'
@@ -156,7 +142,10 @@ blob_fixups: blob_fixups_user_type = {
             r'    start vendor.idmanger\n',
             ''
         ),
+    # Keep ueventd's input ownership. Event numbers depend on probe order.
     'odm/etc/init/init.mfp-daemon.aidl.rc': blob_fixup()
+        .regex_replace(r'(?m)^    chmod 0666 /dev/input/event2\n', '')
+        .regex_replace(r'(?m)^    chmod 0666 (/dev/(?:xiaomi-fp|mifp_id))$', r'    chmod 0660 \1')
         .regex_replace(
             r'\n    seclabel u:r:vendor_mfp-daemon:s0',
             ''

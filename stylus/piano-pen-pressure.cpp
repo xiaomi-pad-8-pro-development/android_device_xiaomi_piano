@@ -247,9 +247,16 @@ int main(int, char** argv) {
                     .revents = 0,
             };
             int rc = poll(&pfd, 1, 5000);
-            if (rc > 0) drainUevents(ueventFd.get());
+            if ((rc < 0 && errno != EINTR) ||
+                (rc > 0 && (pfd.revents & (POLLERR | POLLHUP | POLLNVAL)))) {
+                // A failed socket stays pollable. Fall back to timed discovery.
+                ueventFd.reset();
+            } else if (rc > 0 && (pfd.revents & POLLIN)) {
+                drainUevents(ueventFd.get());
+            }
         } else {
             sleep(2);
+            if (gRunning.load()) ueventFd = openUeventSocket();
         }
     }
     return 0;

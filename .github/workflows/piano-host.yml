@@ -1,0 +1,12 @@
+name: Piano host checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  device:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n .github/scripts/hyperos-update.sh
+      - run: python3 -m unittest discover -s tools -p 'test*.py'
+      - run: python3 -m py_compile extract-files.py piano_mixer.py tools/check_piano_basp.py

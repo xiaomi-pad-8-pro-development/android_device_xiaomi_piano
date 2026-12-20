@@ -8,7 +8,6 @@ hal_client_domain(hal_touchfeature_xiaomi_default, vendor_hal_perf)
 hal_server_domain(hal_touchfeature_xiaomi_default, hal_touchfeature_xiaomi)
 init_daemon_domain(hal_touchfeature_xiaomi_default)
 unix_socket_connect(hal_touchfeature_xiaomi_default, property, touchreport)
-unix_socket_connect(hal_touchfeature_xiaomi_default, property, tpevent)
 vndbinder_use(hal_touchfeature_xiaomi)
 
 set_prop(hal_touchfeature_xiaomi_default, vendor_touch_hostprocess_prop)

@@ -29,6 +29,10 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 
+#include <algorithm>
+#include <cerrno>
+#include <climits>
+#include <cstdlib>
 #include <cstdint>
 #include <cstring>
 #include <optional>
@@ -115,8 +119,10 @@ std::optional<int> ReadInt(const std::string& path) {
     std::string trimmed = Trim(s);
     if (trimmed.empty()) return std::nullopt;
     char* end = nullptr;
+    errno = 0;
     long v = strtol(trimmed.c_str(), &end, 10);
-    if (end == nullptr || *end != '\0') return std::nullopt;
+    if (errno == ERANGE || v < 0 || v > INT_MAX || end != trimmed.c_str() + trimmed.size())
+        return std::nullopt;
     return static_cast<int>(v);
 }
 
@@ -147,17 +153,22 @@ void ApplyLowSoh(const Json::Value& root) {
     // full; the step is applied on a later pass, below the threshold.
     int soc_limit = fv.get("soc_threshold", 90).asInt();
     auto soc = ReadInt("/sys/class/power_supply/battery/capacity");
-    if (mv > 0 && soc && *soc >= soc_limit) {
+    if (mv > 0 && (!soc || *soc > 100)) {
+        LOG(WARNING) << "LowSoh: missing or invalid battery level, deferring";
+        return;
+    }
+    if (mv > 0 && *soc >= soc_limit) {
         LOG(INFO) << "LowSoh: soc " << *soc << " >= " << soc_limit << ", not set";
         return;
     }
 
     for (const char* key : {"smart_fv", "smart_batt"}) {
         std::string path = nodes[key]["path"].asString();
-        if (!path.empty() && access(path.c_str(), W_OK) == 0)
-            WriteStringToFile(std::to_string(mv), path);
+        if (path.empty()) continue;
+        if (access(path.c_str(), W_OK) != 0 || !WriteStringToFile(std::to_string(mv), path))
+            PLOG(ERROR) << "LowSoh: write " << path;
     }
-    LOG(INFO) << "LowSoh: cycles=" << *cycles << " soh=" << *soh << " fv_down=" << mv << "mV";
+    LOG(INFO) << "LowSoh: cycles=" << *cycles << " soh=" << *soh << " requested_fv_down=" << mv << "mV";
 }
 
 void Put32(std::vector<uint8_t>& b, uint32_t v) {

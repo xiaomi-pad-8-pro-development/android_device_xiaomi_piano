@@ -205,6 +205,7 @@ class Daemon {
     std::map<std::string, long> applied_;
     std::set<std::string> warned_;
     bool active_ = false;
+    bool retry_writes_ = false;
 };
 
 std::optional<Rule> MakeRule(const std::string& name, Section& s, const std::string& algo) {
@@ -375,7 +376,7 @@ void Daemon::Tick() {
         applied_.clear();
         changed = true;
     }
-    if (changed || applied_.empty()) Apply();
+    if (changed || retry_writes_) Apply();
 }
 
 void Daemon::Apply() {
@@ -390,7 +391,8 @@ void Daemon::Apply() {
         }
     }
 
-    bool active = active_;
+    const bool retrying = retry_writes_;
+    retry_writes_ = false;
     for (auto& [name, reqs] : requests) {
         Device& d = GetDevice(name);
         if (!d.known) continue;
@@ -399,10 +401,14 @@ void Daemon::Apply() {
             value = d.select_higher ? *std::max_element(reqs.begin(), reqs.end())
                                     : *std::min_element(reqs.begin(), reqs.end());
         if (auto it = applied_.find(name); it != applied_.end() && it->second == value) continue;
+        if (active_ && !WriteStringToFile(d.prefix + std::to_string(value), d.path)) {
+            // A transient sysfs failure must not suppress a retry at the next tick.
+            if (!retrying) PLOG(ERROR) << "write " << d.path;
+            retry_writes_ = true;
+            continue;
+        }
         applied_[name] = value;
-        LOG(INFO) << (active ? "set " : "would set ") << name << " = " << value;
-        if (active && !WriteStringToFile(d.prefix + std::to_string(value), d.path))
-            PLOG(ERROR) << "write " << d.path;
+        LOG(INFO) << (active_ ? "set " : "would set ") << name << " = " << value;
     }
 }
 

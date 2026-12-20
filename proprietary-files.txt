@@ -185,7 +185,7 @@ vendor/etc/audio/sku_sun/adsp_sleep_monitor.conf|f4b9fe47f5ae8cff472b5319a1e6ac6
 vendor/etc/audio/sku_sun/audio_effects_config.xml|e916f148578a64708dde62c2bc4a6b94a501dcb2
 vendor/etc/audio/sku_sun/audio_effects.conf|d64e090c4161c3c1cf0c3db0dde4dd3f63ed4525
 vendor/etc/audio/sku_sun/audio_effects.xml|7211092c5919d7e0a99a8be078ad8ef752370516
-vendor/etc/audio/sku_sun/mixer_paths_sun_mtp.xml|cb90df23df62f4a17882aff8ad5d7c744ee89803|260cd999a6330d616f1a84ecc6a11a6a9592f78d
+vendor/etc/audio/sku_sun/mixer_paths_sun_mtp.xml|cb90df23df62f4a17882aff8ad5d7c744ee89803|3b1b84dddebcd9fa8b5fc7f43d09032604d6c65a
 vendor/etc/audio/sku_sun/resourcemanager_sun_mtp.xml|0ae85228b6898cb5d33d792f7f03a05b0f90cf2f|93d623ee615a9e33cdac034f4e32edbf835aa5dc
 vendor/etc/audio/vendor_audio_interfaces.xml:vendor/etc/vendor_audio_interfaces.xml|7e4701b3f050efe8de2947a652086bcc68c01aed
 vendor/etc/card-defs.xml|07a5f4baf542cc1b7b33bb36672caf29cb633974
@@ -278,6 +278,7 @@ vendor/lib64/vendor.qti.hardware.bluetooth.xpanprovider-V1-ndk.so|9f0a3533a732cd
 vendor/lib64/vendor.qti.hardware.bttpi-V3-ndk.so|0cd2bcd2e002d37fa8d821862b2c79fefc461eaf
 
 # Camera
+odm/bin/hw/misensor_camera|298da26174ed6d5f2bad584bd868a3ffbe144590
 odm/etc/init/misensor_camera.rc|4ced7cc55b82d99172a2d0840d7f44bf16634f2d
 odm/etc/vintf/manifest/misensor_camera.xml|e5ce7f432589ad3677d5446a0dbc46e1fc151933
 vendor/etc/external_camera_config.xml|bbca8d626e3aadf306aedac6da0062d4fd93276d
@@ -550,7 +551,7 @@ vendor/lib64/vendor.qti.esepowermanager@1.0.so|df06d5dbcd85477ac3f8cb6197623edda
 
 # Fingerprint
 odm/bin/hw/mfp-daemon|5fd0766836996b5ffa129da9197a484a5c5a7b86|21251359bf86cd203086c8e551a4dfaac7ca08f2
-odm/etc/init/init.mfp-daemon.aidl.rc|0f9f8c12e8439aba33ff58f092f1200733d749b2|622a8644a47565b93a52abadf97180f5c02b5799
+odm/etc/init/init.mfp-daemon.aidl.rc|0f9f8c12e8439aba33ff58f092f1200733d749b2|778847c0c8bfb2d1826b43398bbdf4e86c253127
 odm/etc/vintf/manifest/AHBF-V3-service.xml|0d86da3da8adb371caa9d18b3e18b5a6e1415f55
 odm/etc/vintf/manifest/fod-aidl.xml|f907f972197c51b2868d8a77c141954c966c136c
 vendor/etc/permissions/qti_fingerprint_interface.xml|c4f114c209e77c0d53e40e05078dfc7fda434a21
@@ -1172,7 +1173,7 @@ vendor/etc/init/init.time_daemon.rc|b253ca2a498757e14e1d7a051bf504ae09218f51
 vendor/lib64/libtime_genoff.so|06445422350e054082c7a98048cff800bd69c705
 
 # TouchFeature
-odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc|c3228eefd4ab1757eb04636ce0f839fe02df19cc|971ef7698ccca053b2320ad8fe909060ee3639ca
+odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc|c3228eefd4ab1757eb04636ce0f839fe02df19cc|5ad61a7403b45f76565db02c8aa18e42e8098ea9
 vendor/lib64/vendor.xiaomi.hw.touchfeature-V1-ndk.so|2005c1c2a7ef65aea437640c394c143ea16b743c
 odm/lib64/libtensorflowlite_touch_c.so|a093177f077a3ce169684909a9171ff3da457c90
 odm/lib64/libtouchreport_alg.so|af1ab5ca2ab2dc46a86a0f76d32a33e45ca1f465
@@ -1245,7 +1246,7 @@ vendor/lib64/libtrustedapploader.so|d08ac215699a6b93aab443b9b5259dd48256e939
 
 # WiFi
 vendor/bin/cnss-daemon|2b71dd51111aa5bdcd3889d57ebedf2a94bb1ed5
-vendor/etc/init/init.vendor.wlan.rc|69ce33d935070be28a9b04ce2256b33326568f8c
+vendor/etc/init/init.vendor.wlan.rc|69ce33d935070be28a9b04ce2256b33326568f8c|a4d45be8c1e12d4690adbb9a79e882b2f094b2da
 vendor/etc/wifi/p2p_supplicant_overlay.conf|4c7abbf7a716bf765bba5160c6b192cb8133d71f
 vendor/etc/wifi/peach_v2/WCNSS_qcom_cfg.ini|0c9f6ce4b9aa5d7e9bb3f667d0bcf50d31f518b0
 vendor/etc/wifi/peach/WCNSS_qcom_cfg.ini|047fb2dccc61188bedfad69edff620c3ddba5346
@@ -1494,7 +1495,7 @@ odm/etc/audio/rcv_seal.wav|afc0ea725b3d4282c592374eba90997de1b8b1b9
 odm/etc/audio/rcv_seal_arithmetic.wav|08b980f9de80ff9c853fba1622c0f84b17248b5f
 odm/etc/audio/sku_sun/mixer_paths_overlay_dynamic.xml|0c0ff1d3aace49218d91c13b28601dce0b26e13f
 odm/etc/audio/sku_sun/mixer_paths_overlay_static.xml|40747f55242d1100a80c9be65fa70dd04d7c0390
-odm/etc/audio/sku_sun/mixer_paths_sun_mtp.xml|cb90df23df62f4a17882aff8ad5d7c744ee89803|260cd999a6330d616f1a84ecc6a11a6a9592f78d
+odm/etc/audio/sku_sun/mixer_paths_sun_mtp.xml|cb90df23df62f4a17882aff8ad5d7c744ee89803|3b1b84dddebcd9fa8b5fc7f43d09032604d6c65a
 odm/etc/audio/sku_sun/resourcemanager_sun_mtp.xml|bdf822ddef19456baf24c3d047eb221993f6d5cd|5e6f457561284d45bee6c27b27d7f93e6257ab7d
 odm/etc/audio/sku_sun_qssi/audio_policy_configuration.xml|b428e1e6db2ab9852acdb7a500340ed5296535c0
 odm/etc/audio/spk.wav|63eee2c952d19f4a1990775533001a8f5e18ade4
@@ -1598,7 +1599,7 @@ vendor/etc/vintf/manifest/vendor.qti.MemHal.xml|32b6c471d669c27b5cb08428327b05eb
 vendor/bin/hw/vendor.qti.MemHal-service|683504fe32c1bd2206d1cf3df3f2a4e64aebc057
 vendor/lib64/vendor.qti.MemHal-V1-ndk.so|d2bbfaba7e51f8609b939623a1093e1674f7c3a4
 
-# Camera (Global 304)
+# Camera
 vendor/lib64/libui.so:vendor/lib64/camera/libui.so;MODULE=libui-camera;DISABLE_CHECKELF|0d9c4ebcbab13d0e60e8ffd004655ef2739787da
 odm/etc/camera/AIGesture/buling_1s.png|abd3285d3ccd87a4ce178c5fdfcbe01ac54e50ed
 odm/etc/camera/AIGesture/buling_2s.png|39c41de028a9cedf06d2d771e503003deedba127
@@ -2351,7 +2352,7 @@ vendor/lib64/vendor.xiaomi.hardware.camera.injection-service.so;DISABLE_DEPS|3e5
 vendor/lib64/vendor.xiaomi.hardware.camera.synthetic-V1-ndk.so|7f413c537aa973133286508980dc6ee4db5f85cd
 vendor/lib64/vendor.xiaomi.hardware.camera.synthetic-impl.so|99d153b362958823c5e50ced1e9a442677b8dd41
 
-# Xiaomi and QTI services (Global 304)
+# Xiaomi and QTI services
 odm/bin/hw/dvs-aidl-service|9a08b626f698da3e4b0dfc4cec6df993f927110d
 odm/bin/hw/vendor.xiaomi.hardware.keyboardnanoapp_aidl-service|142af4113c520088839a3446ebce271f8e14f2d7
 odm/bin/ntag_tool|4571a733240bce85626fa41c471a14d3f057fb66
@@ -2393,15 +2394,15 @@ vendor/lib64/vendor.qti.hardware.minkipcbinder-V1-ndk.so|720af46f511a6328ea117e0
 vendor/lib64/vendor.xiaomi.hardware.keyboardnanoapp_aidl-V1-ndk.so|102c330978dc6103ca3f22474142a87d112ea577
 vendor/lib64/vendor.xiaomi.hardware.mikeybag-V1-ndk.so|f4215942721d6d472f06f1c3303cd2fa3bdc22a8
 
-# Seccomp policies (Global 304)
+# Seccomp policies
 vendor/etc/seccomp_policy/qwesd@2.0.policy|769655c4e732d063f61aa789c21c63f35c2f70df
 
-# Camera QNN HTP runtime (Global 304)
+# Camera QNN HTP runtime
 vendor/lib64/libQnnHtp.so|84f5449b64fa76c8342e265f73dd9ba6d0afc3f6
 vendor/lib64/libQnnHtpPrepare.so|59edc4da8dfd4fc73ced79131b409b586a4df584
 vendor/lib64/libQnnSystem.so|284d584419bdfefb638946ee15dc3ca01f571cd2
 
-# QNN HTP DSP skeletons (Global 304)
+# QNN HTP DSP skeletons
 vendor/lib/rfsa/adsp/libQnnHtpV73QemuDriver.so|ca205b6d6f870ae49d7a3543d9ab375eb91e68cc
 vendor/lib/rfsa/adsp/libQnnHtpV73Skel.so|54b93dac4243ecffb02af53e4ab0bcc3ace1899d
 vendor/lib/rfsa/adsp/libQnnHtpV73.so|e26c794f10a643ad0ab5442034a4256fd9396876
@@ -2409,7 +2410,7 @@ vendor/lib/rfsa/adsp/libQnnHtpV79Skel.so|6841996d5214cf69b866648e78de40d36855bd1
 vendor/lib/rfsa/adsp/libQnnHtpV79.so|9d782f9ba5990c1dc8a4c9a7fb5bac45b0416fcb
 vendor/lib/rfsa/adsp/libQnnSaver.so|3f1bfa77fbc4fca0b73b7cee50d9b8874015b084
 
-# Camera runtime components loaded with dlopen (Global 304)
+# Camera runtime components loaded with dlopen
 vendor/lib64/camx.provider-impl.so|c75378c961a8355a2ec6a130f95e413f5df23d50
 vendor/lib64/com.qti.chiusecaseselector.so|07d0996171e1a113c0ea1dcb7018b09e261c1c97
 vendor/lib64/com.qti.feature2.afbrckt.so|7866a1e359b04e16e84a60a1601c36e12c4c295a
@@ -2479,7 +2480,7 @@ odm/lib64/vendor.xiaomi.hardware.mrm-V1-ndk.so|d9781ab927de47b24eb586207d9f70fc9
 odm/lib64/libteecli.so|deeaace040a8d3252ca702c734938cfa6aaf1c9b
 odm/lib64/vendor.xiaomi.hardware.seccam-V1-ndk.so|6d5a2914b969c6e31d1c8d212baab9fee4d74755
 
-# Camera HAL Xiaomi submodels, immune system and MCX (Global 304)
+# Camera HAL Xiaomi submodels, immune system and MCX
 vendor/lib64/com.qualcomm.mcx.distortionmapper.so|5b4468181645f6faeb94f5890b46b6dde44651cf
 vendor/lib64/com.qualcomm.mcx.linearmapper.so|cf9b33ce31b2b72f0ee0dbcbede1018ed7da07a9
 vendor/lib64/com.qualcomm.mcx.nonlinearmapper.so|45acc2fa10246095ea1361ace68790b346250a01
@@ -2498,7 +2499,7 @@ vendor/lib64/com.xiaomi.immunesystem.hook.mtkhal.so|4d0a7be22633e72ee3aea8f60dc1
 vendor/lib64/com.xiaomi.messagecenter.so|8a35527896a10e28a9d0541d1415e9ca4d92e376
 vendor/lib64/immunesystem.db.sqlite3.so|52dea5cf20bc65795732eef581828ee7fafadf04
 
-# Goodix side fingerprint sensor (Global 304)
+# Goodix side fingerprint sensor
 odm/lib64/hw/fingerprint.goodix.so|3dd9382051844138d021b3391b0718467532edb2
 odm/lib64/libgf_ca.so|6e85d22ead3d50d4ca49644019ff039bd7f7b40d
 odm/lib64/libgf_hal.so|dd2395d12f9a3383fe7ccdc2dcdb8b6d68cdf1fb
@@ -2506,7 +2507,7 @@ odm/lib64/libgoodixhwfingerprint.so|86a54bdd2ee524390379719d4df76921cc64e717
 vendor/lib64/libmmfp.so|e3c561cad1d855d78f56e9701b9b663752601b38
 vendor/lib64/vendor.qti.hardware.fingerprint@1.0.so|bbd56cce435a40d5453ec06f835d11fbce8a074e
 
-# Camera ISP striping libraries (Global 304)
+# Camera ISP striping libraries
 vendor/lib64/libipebpsstriping170.so|d1e43a27f60596043d6b6dd875c1ac6cf392ab55
 vendor/lib64/libipebpsstriping480.so|cdfa1a66b7f3c1b227f76b77bd00cec12638f5fe
 vendor/lib64/libipebpsstriping.so|11218f3df0f908bc69ad95afafb6708eeb77da8a
@@ -2514,7 +2515,7 @@ vendor/lib64/libofestriping.so|5982ad6e84a345701766ae50d4dfd34085297443
 vendor/lib64/libopestriping.so|3f8948630af216644704c6c5cd5560c032740df1
 vendor/lib64/libtfestriping.so|79893ecaa56df692e7fa8362851791ace987777f
 
-# Camera algorithm libraries loaded with dlopen (Global 304)
+# Camera algorithm libraries loaded with dlopen
 vendor/lib64/libDISAlgos.so|a33c93d318dcaa0ba6d34e6d92df550f055f9d4c
 vendor/lib64/libHISCppAlgos.so|b9a3651374367e33d367ef6ce359fc8e1d6cc248
 vendor/lib64/libMiMotion.so|19e53e77b099ff070dc4bfa6dd713ee741cb604e
@@ -2530,14 +2531,14 @@ vendor/lib64/libsnpe_config.so|595c08743d2bd0b4783f2625b5242ebf4a506bcd
 vendor/lib64/vendor.xiaomi.hardware.aidl.intentaware-V1-impl.so|f5d830e382d317aa5edcecf50fab752c35c1731a
 vendor/lib64/vendor.xiaomi.hardware.aidl.intentaware-V1-ndk_platform.so|015677199746aa40380ceb195d1c9d320cacbf1d
 
-# QNN HTP stubs (Global 304)
+# QNN HTP stubs
 vendor/lib64/libQnnHtpV73CalculatorStub.so|7bab6b0ab76ff1e8e8d95068a54b64bb57214c3b
 vendor/lib64/libQnnHtpV73Stub.so|c2434d651d34ad2e495fff3377c09262da02fb73
 vendor/lib64/libQnnHtpV79CalculatorStub.so|da9719d4404f3975ac92d5468c4c6321a8ea4c70
 vendor/lib64/libQnnHtpV79Stub.so|c1424c1acd6f26781b6790d59d00df570a9f2fa3
 
 # Xiaomi's UltraHDR and JPEG helpers: the camera plugins (gainmap, jpegrAggr)
-# need symbols the AOSP builds of these libraries no longer export (Global 304)
+# need symbols the AOSP builds of these libraries no longer export
 vendor/lib64/libjpegdecoder.so:odm/lib64/libjpegdecoder.so;MODULE_SUFFIX=-vendor|1d075cddc09be47ad6df7296d2eded5c6f4e3e60
 vendor/lib64/libjpegencoder.so:odm/lib64/libjpegencoder.so;MODULE_SUFFIX=-vendor|db0cc31dded92c2ed682b1861a9df981e11f7973
 vendor/lib64/libultrahdr.so:odm/lib64/libultrahdr.so;MODULE_SUFFIX=-vendor|51e39a34818d354121ba1278f96aca3f03cb79b2
@@ -2666,7 +2667,7 @@ odm/etc/display/qdcm_calib_data_xiaomi_p81_42_02_0a_vid_mode_dualdsi_dsc_panel.j
 odm/etc/mdss_dsi_p81_35_02_0b_dualdsi_dsc_vid_mi.xml|5b63e092e9d44691ab484522d6909d6e0060242a
 odm/etc/mdss_dsi_p81_42_02_0a_dualdsi_dsc_vid_mi.xml|bcc5c32e3c30e6e0189dc17443bc3461d290e027
 
-# Thermal: mi_thermald profiles from Global 304
+# Thermal: mi_thermald profiles from Global
 odm/etc/thermal-4k.conf|8782a15f6306bbd9e5043b047e2abebf5d28a820
 odm/etc/thermal-boost.conf|09310a11487ac334201d474560fa9f3359275447
 odm/etc/thermalbreakboostconfig.xml|f58046e7bf74fa3cfcd4cec58951c340cb92a562

@@ -153,7 +153,6 @@
 # Touch
 /(odm|vendor/odm|vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hw\.touchfeature-service u:object_r:hal_touchfeature_xiaomi_default_exec:s0
 /(odm|vendor/odm|vendor|system/vendor)/bin/touch_report u:object_r:touchreport_exec:s0
-/(odm|vendor/odm|vendor|system/vendor)/bin/toucheventcheck u:object_r:tpevent_exec:s0
 /(vendor|odm)/etc/init.panel_info.sh u:object_r:vendor_touch_init_shell_exec:s0
 /data/vendor/touch(/.*)? u:object_r:vendor_data_touchreport_file:s0
 /data/vendor/touch_state(/.*)? u:object_r:vendor_data_touchreport_file:s0
