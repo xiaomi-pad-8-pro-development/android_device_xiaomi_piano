@@ -81,4 +81,26 @@
          no modem, so the driver otherwise stays in world mode and only
          scans 5GHz passively. -->
     <bool translatable="false" name="config_wifiUpdateCountryCodeFromScanResultGeneric">true</bool>
+
+    <!-- Randomize the MAC address of saved networks and Wi-Fi Direct. -->
+    <bool translatable="false" name="config_wifi_connected_mac_randomization_supported">true</bool>
+
+    <bool translatable="false" name="config_wifi_p2p_mac_randomization_supported">true</bool>
+
+    <!-- WPA3 hash-to-element, which 6 GHz networks require, and WPA2 to WPA3
+         upgrades done by the driver. -->
+    <bool translatable="false" name="config_wifiSaeH2eSupported">true</bool>
+
+    <bool translatable="false" name="config_wifiSaeUpgradeOffloadEnabled">true</bool>
+
+    <!-- Other client features of the stock Qualcomm overlay. -->
+    <bool translatable="false" name="config_wifi_background_scan_support">true</bool>
+
+    <bool translatable="false" name="config_wifiAllowMultipleNetworksOnSameAwareNdi">true</bool>
+
+    <bool translatable="false" name="config_wifiEnablePartialInitialScan">true</bool>
+
+    <bool translatable="false" name="config_wifiNetworkCentricQosPolicyFeatureEnabled">true</bool>
+
+    <integer translatable="false" name="config_wifiHardwareSoftapMaxClientCount">32</integer>
 </resources>
