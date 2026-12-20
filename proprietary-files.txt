@@ -2362,7 +2362,6 @@ odm/etc/init/init.ntag.rc|d518f8f4ae9c691d6a4f23fb9d79ca0bbe20200f
 odm/etc/init/vendor.xiaomi.hardware.keyboardnanoapp_aidl-service.rc|74b469407de672eae30df1d971bd6fe1f80ac43c
 odm/etc/init/vendor.xiaomi.hardware.mikeybag.rc|6f8eb9cb759ae097255141d4172464296d13a409
 odm/etc/vintf/manifest/dvs-aidl-service.xml|19088e28419bf3a8096d86d49233a31d49b41e69
-odm/etc/vintf/manifest/vendor.xiaomi.hardware.aek.xml|0759bc7fb35cde5d1fd1b3eb536f4ace9611c7e0
 odm/etc/vintf/manifest/vendor.xiaomi.hardware.keyboardnanoapp_aidl-service.xml|c50ec4ff3ee80cac682681705f4f43a40ea3a0c7
 odm/etc/vintf/manifest/vendor.xiaomi.hardware.mikeybag.xml|2c6558dc7b64c2cdff7e25c87d449ffa71d149e3
 odm/lib64/vendor.xiaomi.hardware.framemaster-V1-ndk.so|235f1ca12d8c29469a651826fe33319516afa927
@@ -2376,12 +2375,10 @@ vendor/etc/init/ddr_training.rc|936f0140979b144192d7791ee8907ae4d47353ba
 vendor/etc/init/dlsc.rc|ffd7bdcd6e2d3058e9aa5f3cb60cddf9a1f8fd32
 vendor/etc/init/qwesd.rc|e1af363d8301a84db78533e1ef846b061f010de0
 vendor/etc/init/vendor.qti.hardware.minkipcbinder@1.0-service.rc|6e78beaed7c1de2503fac945779f49cf15b4ea12
-vendor/etc/init/vendor.qti.hardware.wifi.wifilearner-service.rc|3161e9322b0df06c7caa5e472f6174915b35c0f8
 vendor/etc/init/vendor.qti.memory.pasrmanager-service.rc|46a4b2d1a9b88eaf8800db32e9db4e5a8f136994
 vendor/etc/init/vendor.qti.psiclient@1.0-service.rc|3c8e69345951b17aed25be91d5cac59e2ff49c35
 vendor/etc/vintf/manifest/cacert-saidl.xml|af590798b4f52238fb81ce2d14ef1a7b0546b6d3
 vendor/etc/vintf/manifest/vendor.qti.hardware.minkipcbinder-service.xml|8a5bd3223463b5dfcf6baf1cf6fa936565302fff
-vendor/etc/vintf/manifest/vendor.qti.hardware.wifi.wifilearner-service.xml|9736918037f42947643a63196c74dcf8da70b2c0
 vendor/etc/vintf/manifest/vendor.qti.memory.pasrmanager-service.xml|9be807e6b82d063e8089f5c682d601a12ef01277
 # QSPA VINTF comes from vendor/qcom/opensource/core-utils-vendor/qspaservice.
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.aidl.intentaware-service.xml|347fe4f31f348893499686c1a546d15e7b2d0500
