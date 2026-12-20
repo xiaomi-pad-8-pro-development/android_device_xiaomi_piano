@@ -1,1 +1,6 @@
 allow tee fingerprint_vendor_data_file:dir create_dir_perms;
+
+# OTrP data kept by the secure storage listener.
+type otrp_data_file, file_type, data_file_type;
+allow tee otrp_data_file:dir create_dir_perms;
+allow tee otrp_data_file:file create_file_perms;

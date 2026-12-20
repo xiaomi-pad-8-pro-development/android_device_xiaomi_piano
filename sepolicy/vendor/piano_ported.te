@@ -3,97 +3,26 @@ type batteryantiaging_cfg_file, file_type, vendor_file_type;
 type ddr_freq, domain;
 type ddr_freq_data_file, data_file_type, file_type;
 type ddr_freq_exec, exec_type, file_type, vendor_file_type;
-type ffu, domain;
-type ffu_data_file, data_file_type, file_type;
-type ffu_exec, exec_type, file_type, vendor_file_type;
-type ffu_partition, dev_type;
-type gsort_block_device, dev_type;
-type hal_cld_default, domain;
-type hal_cld_default_exec, exec_type, file_type, vendor_file_type;
 type hal_keyboardnanoapp_service, service_manager_type;
 type hal_mikeybag_default, domain;
 type hal_mikeybag_default_exec, exec_type, file_type, vendor_file_type;
-type hal_mimd_default, domain, mlstrustedsubject;
-type hal_mimd_default_exec, exec_type, file_type, vendor_file_type;
-type hal_minetaidlservice_default, domain;
-type hal_minetaidlservice_default_exec, exec_type, file_type, vendor_file_type;
-type hal_minetaidlservice_sub, domain;
-type hal_miperf_default, domain;
-type hal_miperf_default_exec, exec_type, file_type, vendor_file_type;
-type hal_miwillservice_default, domain;
-type hal_miwillservice_default_exec, exec_type, file_type, vendor_file_type;
-type hal_miwillservice_service, service_manager_type;
-type hal_videoservice_default, domain, mlstrustedsubject;
-type hal_videoservice_default_exec, exec_type, file_type, vendor_file_type;
 type mem_partition, dev_type;
-type miperf_data_file, data_file_type, file_type;
-type miwild, domain;
-type miwild_socket, file_type;
 type nano_device, dev_type;
 type nanoapp_aidl, domain;
 type nanoapp_aidl_exec, exec_type, file_type, vendor_file_type;
 type ntag_device, dev_type;
 type procfs_memory, fs_type;
-vendor_restricted_prop(snapshot_prop)
 type sysfs_memory, fs_type, sysfs_type;
-type sysfs_mimdtrigger, fs_type, sysfs_type;
 vendor_restricted_prop(vendor_batteryantiaging_prop)
 vendor_restricted_prop(vendor_ddr_freq_prop)
-type vendor_dtool, domain;
-type vendor_dtool_exec, exec_type, file_type, vendor_file_type;
-vendor_restricted_prop(vendor_ffu_prop)
-type vendor_hal_fingerprint_dtool1_service, service_manager_type;
-type vendor_hal_fingerprint_hwservice_xiaomi, hwservice_manager_type;
-type vendor_mfp-daemon, domain;
-vendor_restricted_prop(vendor_miwild_prop)
 type vendor_ntagtool, domain;
 type vendor_ntagtool_exec, exec_type, file_type, vendor_file_type;
-type vendor_proc_global_reclaim, fs_type;
-type vendor_proc_mimdlog, fs_type;
 vendor_restricted_prop(vendor_video_mi_prop)
 vendor_restricted_prop(vendor_wlan_chip_prop)
 init_daemon_domain(ddr_freq)
-init_daemon_domain(ffu)
-init_daemon_domain(hal_cld_default)
 init_daemon_domain(hal_mikeybag_default)
-init_daemon_domain(hal_mimd_default)
-init_daemon_domain(hal_minetaidlservice_default)
-init_daemon_domain(hal_miperf_default)
-init_daemon_domain(hal_miwillservice_default)
-init_daemon_domain(hal_videoservice_default)
 init_daemon_domain(nanoapp_aidl)
-init_daemon_domain(vendor_dtool)
 init_daemon_domain(vendor_ntagtool)
-allow hal_mimd_default hal_mimd_default_exec:file { read getattr map execute open entrypoint };
-binder_call(hal_mimd_default, servicemanager)
-allow hal_mimd_default proc_zoneinfo:file { ioctl read getattr lock map open watch watch_reads };
-allow hal_mimd_default proc_meminfo:file { ioctl read getattr lock map open watch watch_reads };
-allow hal_mimd_default proc_pagetypeinfo:file { ioctl read getattr lock map open watch watch_reads };
-allow hal_mimd_default proc_pressure_cpu:file { ioctl read getattr lock map open watch watch_reads };
-allow hal_mimd_default proc_pressure_io:file { ioctl read getattr lock map open watch watch_reads };
-allow hal_mimd_default proc_pressure_mem:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default proc_swaps:file { ioctl read getattr lock map open watch watch_reads };
-allow hal_mimd_default proc_vmstat:file { ioctl read getattr lock map open watch watch_reads };
-allow hal_mimd_default proc_vmallocinfo:file { ioctl read getattr lock map open watch watch_reads };
-allow hal_mimd_default proc_slabinfo:file { ioctl read getattr lock map open watch watch_reads };
-allow hal_mimd_default proc:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default proc_dirty:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default proc_drop_caches:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default proc_extra_free_kbytes:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default proc_watermark_scale_factor:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default proc_max_map_count:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default proc_overcommit_memory:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default proc_page_cluster:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default vendor_proc_mimdlog:file { write lock append map open };
-allow hal_mimd_default vendor_proc_global_reclaim:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default sysfs_mimdtrigger:dir { search };
-allow hal_mimd_default sysfs_mimdtrigger:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default sysfs_wake_lock:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default sysfs:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default hal_mimd_default:capability2 { block_suspend };
-allow hal_mimd_default cgroup:file { ioctl read getattr setattr lock map open watch watch_reads };
-allow hal_mimd_default sysfs_lru_gen_enabled:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_mimd_default hal_mimd_default:capability { chown sys_resource };
 allow nanoapp_aidl nanoapp_aidl_exec:file { read getattr map execute open entrypoint };
 binder_call(nanoapp_aidl, servicemanager)
 allow nanoapp_aidl system_server:binder { call };
@@ -110,58 +39,6 @@ allow vendor_ntagtool vendor_mac_vendor_data_file:dir { search };
 allow vendor_ntagtool vendor_mac_vendor_data_file:file { ioctl read getattr lock map open watch watch_reads };
 allow vendor_ntagtool vendor_bt_data_file:dir { search };
 allow vendor_ntagtool vendor_bt_data_file:file { ioctl read getattr lock map open watch watch_reads };
-allow vendor_dtool vendor_dtool_exec:file { read getattr map execute open entrypoint };
-binder_call(vendor_dtool, system_server)
-allow vendor_dtool system_server:fd { use };
-binder_call(vendor_dtool, vendor_mfp-daemon)
-allow vendor_dtool vendor_mfp-daemon:fd { use };
-add_service(vendor_dtool, vendor_hal_fingerprint_dtool1_service)
-allow vendor_dtool vendor_hal_fingerprint_hwservice_xiaomi:hwservice_manager { add find };
-allow vendor_dtool hidl_base_hwservice:hwservice_manager { add };
-allow vendor_dtool hwservicemanager_prop:file { read getattr map open };
-allow vendor_dtool vendor_fingerprint_data_file_fpdump:dir { read write open remove_name search };
-allow vendor_dtool vendor_fingerprint_data_file_fpdump:file { read getattr unlink open };
-binder_call(vendor_dtool, hwservicemanager)
-allow vendor_dtool property_socket:sock_file { write };
-allow vendor_dtool init:unix_stream_socket { connectto };
-allow vendor_dtool vendor_fp_prop:property_service { set };
-allow vendor_dtool vendor_fp_prop:file { read getattr map open };
-binder_call(vendor_dtool, servicemanager)
-allow ffu ffu_exec:file { read getattr map execute open entrypoint };
-allow ffu sysfs:dir { ioctl read getattr lock open watch watch_reads search };
-allow ffu sysfs:file { ioctl read getattr lock map open watch watch_reads };
-allow ffu sysfs:lnk_file { ioctl read getattr lock map open watch watch_reads };
-allow ffu sysfs_memory:dir { ioctl read getattr lock open watch watch_reads search };
-allow ffu sysfs_memory:file { ioctl read getattr lock map open watch watch_reads };
-allow ffu sysfs_memory:lnk_file { ioctl read getattr lock map open watch watch_reads };
-allow ffu vendor_ffu_prop:property_service { set };
-allow ffu property_socket:sock_file { write };
-allow ffu init:unix_stream_socket { connectto };
-allow ffu vendor_ffu_prop:file { read getattr map open };
-allow ffu rootfs:file { execute execute_no_trans };
-allow ffu vendor_file:file { execute_no_trans };
-allow ffu metadata_file:file { getattr };
-allow ffu mnt_vendor_file:dir { getattr search };
-allow ffu metadata_file:dir { getattr search };
-allow ffu storage_file:dir { read getattr open search };
-allow ffu storage_file:file { read write getattr open };
-allow ffu system_data_file:dir { getattr };
-allow ffu tmpfs:dir { search };
-allow ffu vendor_shell_exec:file { read getattr execute open execute_no_trans };
-allow ffu console_device:chr_file { read write getattr setattr open };
-allow ffu self:capability { chown fowner fsetid };
-allow ffu ffu_data_file:dir { ioctl read write create getattr setattr lock rename open watch watch_reads add_name remove_name reparent search rmdir };
-allow ffu ffu_data_file:file { ioctl read write create getattr setattr lock append map unlink rename open watch watch_reads };
-allow ffu ffu_data_file:blk_file { ioctl read write getattr setattr open };
-allow ffu rootfs:lnk_file { getattr setattr };
-allow ffu mnt_user_file:dir { search };
-allow ffu mnt_user_file:lnk_file { read };
-allow ffu storage_file:lnk_file { read };
-allow ffu vendor_toolbox_exec:file { read getattr execute open execute_no_trans };
-allow ffu block_device:dir { ioctl read getattr lock open watch watch_reads search };
-allow ffu ffu_partition:blk_file { ioctl read write getattr lock append map open watch watch_reads };
-allow ffu procfs_memory:file { ioctl read getattr lock map open watch watch_reads };
-allow ffu sysfs_devices_block:dir { search };
 allow ddr_freq ddr_freq_exec:file { read getattr map execute open entrypoint };
 allow ddr_freq sysfs:dir { ioctl read getattr lock open watch watch_reads search };
 allow ddr_freq sysfs:file { ioctl read getattr lock map open watch watch_reads };
@@ -199,79 +76,9 @@ allow ddr_freq mem_partition:blk_file { ioctl read write getattr lock append map
 allow ddr_freq procfs_memory:file { ioctl read getattr lock map open watch watch_reads };
 allow ddr_freq sysfs_devices_block:dir { search };
 allow ddr_freq same_process_hal_file:file { read getattr map execute open };
-allow hal_cld_default hal_cld_default_exec:file { read getattr map execute open entrypoint };
-allow hal_cld_default system_server:binder { call };
-binder_call(hal_cld_default, servicemanager)
-allow hal_cld_default sysfs:dir { read getattr open search };
-allow hal_cld_default sysfs:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_cld_default self:netlink_kobject_uevent_socket { read write create getattr setattr lock append map bind connect getopt setopt shutdown };
-allow hal_cld_default sysfs_devices_block:dir { search };
-allow hal_cld_default sysfs_devices_block:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_cld_default block_device:dir { search };
-allow hal_cld_default gsort_block_device:lnk_file { read write open };
-allow hal_cld_default gsort_block_device:blk_file { read write open };
-allow hal_miperf_default hal_miperf_default_exec:file { read getattr map execute open entrypoint };
-binder_call(hal_miperf_default, servicemanager)
-allow hal_miperf_default mnt_vendor_file:dir { read getattr open search };
-allow hal_miperf_default mnt_vendor_file:file { read getattr open };
-allow hal_miperf_default mnt_vendor_file:file { write };
-allow hal_miperf_default mnt_vendor_file:dir { write };
-allow hal_miperf_default mnt_vendor_file:dir { add_name remove_name rmdir };
-allow hal_miperf_default mnt_vendor_file:file { create unlink };
-allow hal_miperf_default proc:file { read write getattr setattr open };
-allow hal_miperf_default cgroup:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_miperf_default sysfs:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_miperf_default sysfs_devices_system_cpu:file { ioctl read write getattr lock append map open watch watch_reads };
-allow hal_miperf_default vendor_hal_perf_hwservice:hwservice_manager { find };
-allow hal_miperf_default vendor_hal_perf_default:binder { call };
-allow hal_miperf_default miperf_data_file:dir { read write watch add_name remove_name search };
-allow hal_miperf_default miperf_data_file:file { read write create getattr setattr unlink rename open };
-allow hal_miperf_default system_server:binder { call };
-allow hal_miperf_default vendor_system_prop:file { read getattr open };
 allow hal_mikeybag_default hal_mikeybag_default_exec:file { read getattr map execute open entrypoint };
 binder_call(hal_mikeybag_default, servicemanager)
 allow hal_mikeybag_default tee_device:chr_file { ioctl read write getattr lock append map open watch watch_reads };
 allow hal_mikeybag_default ion_device:chr_file { ioctl read write getattr lock append map open watch watch_reads };
 allow hal_mikeybag_default vendor_dmabuf_qseecom_heap_device:chr_file { ioctl read open };
 allow hal_mikeybag_default vendor_dmabuf_qseecom_ta_heap_device:chr_file { ioctl read open };
-allow hal_videoservice_default dumpstate:binder { transfer };
-allow hal_videoservice_default mediacodec:process { signal };
-allow hal_videoservice_default mediacodec:process { sigkill };
-allow hal_videoservice_default vendor_vppservice:process { signal };
-allow hal_videoservice_default vendor_vppservice:process { sigkill };
-allow hal_videoservice_default vendor_data_file:dir { write add_name search };
-allow hal_videoservice_default vendor_data_file:file { read write create getattr open };
-allow hal_videoservice_default property_socket:sock_file { write };
-allow hal_videoservice_default init:unix_stream_socket { connectto };
-allow hal_videoservice_default vendor_video_mi_prop:property_service { set };
-allow hal_videoservice_default vendor_video_mi_prop:file { read getattr map open };
-allow hal_videoservice_default hal_videoservice_default_exec:file { read getattr map execute open entrypoint };
-binder_call(hal_videoservice_default, servicemanager)
-allow hal_videoservice_default servicemanager:fd { use };
-allow hal_videoservice_default hal_mediaeventgatherservice_service:service_manager { find };
-allow hal_miwillservice_default hal_miwillservice_default_exec:file { read getattr map execute open entrypoint };
-binder_call(hal_miwillservice_default, servicemanager)
-allow hal_miwillservice_default sysfs:file { read write open };
-allow hal_miwillservice_default hal_miwillservice_service:service_manager { add };
-allow hal_miwillservice_default property_socket:sock_file { write };
-allow hal_miwillservice_default init:unix_stream_socket { connectto };
-allow hal_miwillservice_default vendor_miwild_prop:property_service { set };
-allow hal_miwillservice_default vendor_miwild_prop:file { read getattr map open };
-allow hal_miwillservice_default miwild_socket:sock_file { read write getattr unlink };
-allow hal_miwillservice_default miwild:unix_stream_socket { connectto };
-allow hal_miwillservice_default socket_device:sock_file { write };
-allow hal_minetaidlservice_default hal_minetaidlservice_default_exec:file { read getattr map execute open entrypoint };
-allow hal_minetaidlservice_default property_socket:sock_file { write };
-allow hal_minetaidlservice_default init:unix_stream_socket { connectto };
-allow hal_minetaidlservice_default socket_device:sock_file { write };
-allow hal_minetaidlservice_default system_app:binder { call };
-allow hal_minetaidlservice_default system_server:binder { call };
-allow hal_minetaidlservice_default vendor_system_prop:file { read getattr map open };
-allow hal_minetaidlservice_default vendor_wlan_chip_prop:file { read getattr map open };
-allow hal_minetaidlservice_default vendor_shell_exec:file { read getattr map execute open };
-allow hal_minetaidlservice_default hal_minetaidlservice_sub:process { transition };
-allow hal_minetaidlservice_default hal_minetaidlservice_sub:process { siginh rlimitinh };
-type_transition hal_minetaidlservice_default vendor_shell_exec:process hal_minetaidlservice_sub;
-
-# Battery anti-aging writes charge limits through the smart charge
-# device.

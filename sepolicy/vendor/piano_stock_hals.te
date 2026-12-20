@@ -6,8 +6,6 @@ allow hal_audio_default ctl_start_prop:property_service { set };
 allow hal_audio_default dmabuf_system_heap_device:chr_file { ioctl read getattr lock map open watch watch_reads };
 allow hal_audio_default fwk_sensor_service:service_manager { find };
 allow hal_audio_default hal_audio_default_exec:file { read getattr map execute open entrypoint };
-allow hal_audio_default hal_mediaeventgatherservice:binder { call };
-allow hal_audio_default hal_mediaeventgatherservice_service:service_manager { find };
 binder_call(hal_audio_default, hal_ozonotify)
 allow hal_audio_default hal_ozonotify:fd { use };
 allow hal_audio_default hal_ozonotify_service:service_manager { find };

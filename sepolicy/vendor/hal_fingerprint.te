@@ -10,8 +10,6 @@ set_prop(hal_fingerprint_default, vendor_fp_prop)
 allow hal_fingerprint_default fingerprint_vendor_data_file:dir create_dir_perms;
 allow hal_fingerprint_default vendor_fingerprint_data_file:dir create_dir_perms;
 allow hal_fingerprint_default vendor_fingerprint_data_file:file create_file_perms;
-allow hal_fingerprint_default vendor_fingerprint_data_file_fpdump:dir create_dir_perms;
-allow hal_fingerprint_default vendor_fingerprint_data_file_fpdump:file create_file_perms;
 allow hal_fingerprint_default vendor_hal_perf_hwservice:hwservice_manager find;
 allow hal_fingerprint_default vendor_hal_perf_default:binder call;
 binder_call(hal_fingerprint_default, platform_app)

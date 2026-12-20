@@ -12,8 +12,6 @@ hal_client_domain(system_app, hal_mtdservice)
 hal_client_domain(system_server, hal_mtdservice)
 hal_client_domain(hal_secure_element_default, hal_mtdservice)
 
-hal_client_domain(hal_mtdservice_default, hal_mfidoca)
-hal_client_domain(hal_mtdservice_default, hal_mlipay)
 hal_client_domain(hal_mtdservice_default, hal_idmanager)
 
 r_dir_file(hal_mtdservice_default, firmware_file)

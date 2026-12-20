@@ -19,7 +19,6 @@ dontaudit {
     hal_hypsys_vendor
     hal_sensors_default
     hal_touchfeature_xiaomi_default
-    vendor_hal_citsensorservice_xiaomi_default
     vendor_ntagtool
     vendor_qti_init_shell
 } default_prop:file { getattr map open read };

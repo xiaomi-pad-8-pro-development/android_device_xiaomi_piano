@@ -1,5 +1,3 @@
-# Audio
-
 # Camera
 vendor.xiaomi.hardware.aidl.intentaware.IIntentAwareService/default u:object_r:aidlintentaware_service:s0
 vendor.xiaomi.hardware.aidlbgservice.IBGService/default           u:object_r:hal_aidlbgservice_service:s0
@@ -8,8 +6,6 @@ vendor.xiaomi.hardware.camera.injection.ICameraInjectionService/default         
 vendor.xiaomi.hardware.camera.synthetic.IVirtualCameraRegistrar/default         u:object_r:hal_dynamic_camera_service:s0
 vendor.xiaomi.hardware.quickcamera.IQuickCameraService/default u:object_r:hal_quickcamera_service:s0
 vendor.xiaomi.sensor.camera.IMiCam/default  u:object_r:vendor_hal_misensor_camera_service:s0
-
-# Charge
 
 # Citsensor
 vendor.xiaomi.sensor.citsensorservice.ICitSensorService/default   u:object_r:vendor_hal_citsensorservice_xiaomi_service:s0
@@ -38,36 +34,21 @@ vendor.xiaomi.hardware.misys.common.IMiSysImpl/default    u:object_r:hal_hypsys_
 # Media
 android.hardware.media.c2.IComponentStore/xiaomi                   u:object_r:hal_codec2_service:s0
 com.android.ozoaudio.notify.IOzoNotify/default                     u:object_r:hal_ozonotify_service:s0
-vendor.xiaomi.hardware.mediaeventgatherservice.IMediaGather/default                       u:object_r:hal_mediaeventgatherservice_service:s0
-
-# Mlipay
-vendor.xiaomi.hardware.mlipay.IMlipayService/default        u:object_r:hal_mlipay_service:s0
 
 # Xiaomi security services
 vendor.xiaomi.hardware.aidl.mtdservice.IMTService/default u:object_r:hal_mtdservice_service:s0
 vendor.xiaomi.hardware.aidl.tidaservice.ITidaService/default u:object_r:hal_tidaservice_service:s0
 vendor.xiaomi.hardware.idmanager.IIdManagerService/default u:object_r:hal_idmanager_service:s0
 vendor.xiaomi.hardware.idmanager.ISecidService/default u:object_r:hal_idmanager_service:s0
-vendor.xiaomi.hardware.mfidoca.IFidoService/default u:object_r:hal_mfidoca_service:s0
 vendor.xiaomi.hardware.misys.core.IMiSysCore/default u:object_r:hal_misyscore_service:s0
-
-# SLA
-vendor.qti.sla.service.ISlaAIDLService/default u:object_r:hal_slaaidlservice_service:s0
 
 # Touchfeature
 vendor.xiaomi.hw.touchfeature.ITouchFeature/default          u:object_r:hal_touchfeature_xiaomi_service:s0
 
 # Ported from the Global 304 vendor and odm policy.
 vendor.xiaomi.hardware.keyboardnanoapp_aidl.IKeyboardNanoapp_aidl/default   u:object_r:hal_keyboardnanoapp_service:s0
-vendor.xiaomi.hardware.dtool1.IDtool/default                            u:object_r:vendor_hal_fingerprint_dtool1_service:s0
-vendor.xiaomi.aidl.miwill.IMiwillAIDLService/default  u:object_r:hal_miwillservice_service:s0
-vendor.xiaomi.aidl.minet.IMiNetAIDLService/default                 u:object_r:hal_minetaidlservice_service:s0
-vendor.xiaomi.hardware.cld_aidl.ICld/default                       u:object_r:hal_cld_service:s0
-vendor.xiaomi.hardware.mimd2.IMimd/default                         u:object_r:hal_mimd_service:s0
-vendor.xiaomi.hardware.miperf2.IMiPerf/default                     u:object_r:hal_miperf_service:s0
 
 # USB (UVC) webcams: the external camera provider instance.
 android.hardware.camera.provider.ICameraProvider/external/0  u:object_r:hal_camera_service:s0
-vendor.xiaomi.hardware.otrpagent2.IOTrPAgent/default        u:object_r:hal_otrpagent_service:s0
 
 vendor.xiaomi.hardware.aidl.midevauth.IMidevauthService/default u:object_r:hal_midevauth_service:s0
