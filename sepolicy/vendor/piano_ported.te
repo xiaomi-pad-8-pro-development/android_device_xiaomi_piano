@@ -6,6 +6,7 @@ type ddr_freq_exec, exec_type, file_type, vendor_file_type;
 type hal_keyboardnanoapp_service, service_manager_type;
 type hal_mikeybag_default, domain;
 type hal_mikeybag_default_exec, exec_type, file_type, vendor_file_type;
+type hal_mikeybag_service, hal_service_type, protected_service, service_manager_type;
 type mem_partition, dev_type;
 type nano_device, dev_type;
 type nanoapp_aidl, domain;
@@ -78,6 +79,7 @@ allow ddr_freq sysfs_devices_block:dir { search };
 allow ddr_freq same_process_hal_file:file { read getattr map execute open };
 allow hal_mikeybag_default hal_mikeybag_default_exec:file { read getattr map execute open entrypoint };
 binder_call(hal_mikeybag_default, servicemanager)
+add_service(hal_mikeybag_default, hal_mikeybag_service)
 allow hal_mikeybag_default tee_device:chr_file { ioctl read write getattr lock append map open watch watch_reads };
 allow hal_mikeybag_default ion_device:chr_file { ioctl read write getattr lock append map open watch watch_reads };
 allow hal_mikeybag_default vendor_dmabuf_qseecom_heap_device:chr_file { ioctl read open };

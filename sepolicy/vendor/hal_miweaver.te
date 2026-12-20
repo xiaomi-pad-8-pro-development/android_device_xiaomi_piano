@@ -1,0 +1,4 @@
+# The stock weaver service also serves Xiaomi's credential interfaces.
+type hal_miweaver_service, hal_service_type, protected_service, service_manager_type;
+
+add_service(vendor_hal_weaver_default, hal_miweaver_service)

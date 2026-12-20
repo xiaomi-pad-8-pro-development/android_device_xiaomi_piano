@@ -38,6 +38,9 @@ com.android.ozoaudio.notify.IOzoNotify/default                     u:object_r:ha
 # Xiaomi security services
 vendor.xiaomi.hardware.aidl.mtdservice.IMTService/default u:object_r:hal_mtdservice_service:s0
 vendor.xiaomi.hardware.aidl.tidaservice.ITidaService/default u:object_r:hal_tidaservice_service:s0
+vendor.xiaomi.hardware.miauthsecretd.ICpaceService/default u:object_r:hal_miweaver_service:s0
+vendor.xiaomi.hardware.oldcredential.IOldCredentialService/default u:object_r:hal_miweaver_service:s0
+vendor.xiaomi.hardware.mikeybag.IMiKeyBagService/default u:object_r:hal_mikeybag_service:s0
 vendor.xiaomi.hardware.idmanager.IIdManagerService/default u:object_r:hal_idmanager_service:s0
 vendor.xiaomi.hardware.idmanager.ISecidService/default u:object_r:hal_idmanager_service:s0
 vendor.xiaomi.hardware.misys.core.IMiSysCore/default u:object_r:hal_misyscore_service:s0
