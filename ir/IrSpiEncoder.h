@@ -20,13 +20,21 @@ constexpr int32_t kCarrierFreqs[] = {30000, 33000, 36000, 38000, 40000, 56000};
 
 // Returns an empty vector when the pattern can't be sent.
 inline std::vector<uint8_t> EncodePattern(int32_t carrier_hz, const std::vector<int32_t>& pattern) {
-    if (carrier_hz < 1 || pattern.empty()) return {};
+    // At least two SPI bits per carrier cycle.
+    if (carrier_hz < 1 || carrier_hz > static_cast<int32_t>(kSpiHz / 2) || pattern.empty())
+        return {};
 
-    // End time of each mark/space, 5 us early like stock.
+    // End time of each mark/space, 5 us early like stock. Every duration must be
+    // positive, and the sum is checked as it grows, so it can't overflow.
     std::vector<int32_t> ends(pattern.size());
-    int32_t t = -5;
-    for (size_t i = 0; i < pattern.size(); i++) ends[i] = t += pattern[i];
-    if (static_cast<uint32_t>(t) >= kMaxTotalUs) return {};
+    int64_t t = -5;
+    for (size_t i = 0; i < pattern.size(); i++) {
+        if (pattern[i] <= 0) return {};
+        t += pattern[i];
+        if (t >= kMaxTotalUs) return {};
+        ends[i] = static_cast<int32_t>(t);
+    }
+    if (t < 0) return {};
     uint32_t total_us = t;
 
     uint64_t scaled = static_cast<uint64_t>(total_us * 1920u) * 0x10624dd3u;
@@ -41,10 +49,10 @@ inline std::vector<uint8_t> EncodePattern(int32_t carrier_hz, const std::vector<
     uint32_t on = (static_cast<uint64_t>(period * 10) * 0x51eb851fu) >> 35;  // 40 %
     uint32_t phase = 0, word = 0;
     int shift = 31;
+    size_t seg = 0;  // time only moves forward, so the segment does too
 
     for (uint32_t b = 0; b < bits; b++) {
         uint32_t us = (static_cast<uint64_t>(b * 1000) * 0x88888889u) >> 42;
-        size_t seg = 0;
         while (seg < ends.size() && static_cast<int32_t>(us) > ends[seg]) seg++;
 
         bool lit = false;
