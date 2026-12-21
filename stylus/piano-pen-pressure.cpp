@@ -28,6 +28,7 @@
 
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <cstdint>
 #include <cstring>
 #include <string>
@@ -94,7 +95,6 @@ class TouchFeatureClient {
         AParcel* out = nullptr;
         st = AIBinder_transact(mBinder.get(), kSetModeLongValue, &in, &out, 0);
         if (st != STATUS_OK) {
-            LOG(WARNING) << "TouchFeature setModeLongValue failed: " << st;
             mBinder.set(nullptr);
             if (out != nullptr) AParcel_delete(out);
             return false;
@@ -114,6 +114,10 @@ class TouchFeatureClient {
   private:
     bool ensureBinder() {
         if (mBinder.get() != nullptr && AIBinder_isAlive(mBinder.get())) return true;
+        // Reports come many times a second. Look the service up at most once a second.
+        auto now = std::chrono::steady_clock::now();
+        if (now - mLastLookup < std::chrono::seconds(1)) return false;
+        mLastLookup = now;
         mBinder.set(AServiceManager_checkService(kTouchFeatureInstance));
         if (mBinder.get() == nullptr) return false;
         if (!AIBinder_associateClass(mBinder.get(), mClass)) {
@@ -126,6 +130,7 @@ class TouchFeatureClient {
 
     AIBinder_Class* mClass;
     ndk::SpAIBinder mBinder;
+    std::chrono::steady_clock::time_point mLastLookup{};
 };
 
 bool matchesPenHidId(const std::string& path) {
@@ -193,6 +198,7 @@ void runReader(const std::string& node, TouchFeatureClient& client) {
             .events = POLLIN,
             .revents = 0,
     };
+    uint64_t failures = 0;
 
     while (gRunning.load()) {
         int rc = poll(&pfd, 1, 250);
@@ -214,9 +220,15 @@ void runReader(const std::string& node, TouchFeatureClient& client) {
         for (size_t i = 0; i < kReportLength; ++i) {
             report[i] = static_cast<int32_t>(raw[i]);
         }
+        // A refused report is dropped; keep reading. Log the first failure of a
+        // run and then every 1000th, not every report.
         if (!client.sendPressureReport(report)) {
-            LOG(WARNING) << "TouchFeature rejected or dropped pen pressure report";
-            break;
+            if (++failures == 1 || failures % 1000 == 0)
+                LOG(WARNING) << "TouchFeature refused pen pressure reports (" << failures << ")";
+        } else if (failures != 0) {
+            LOG(INFO) << "TouchFeature accepts pen pressure reports again after " << failures
+                      << " refused";
+            failures = 0;
         }
     }
     LOG(INFO) << "Stopped pen pressure reader for " << node;
