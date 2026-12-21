@@ -13,7 +13,7 @@ extraction checks and China hardware compatibility.
 
 | Path | Repository |
 | --- | --- |
-| `device/xiaomi/piano-kernel` | [kernel prebuilts](https://github.com/xiaomi-pad-8-pro-development/android_device_xiaomi_piano-kernel) (`6.6` plain, `6.6-ksu` KernelSU-Next) |
+| `device/xiaomi/piano-kernel` | [kernel prebuilts](https://github.com/xiaomi-pad-8-pro-development/android_device_xiaomi_piano-kernel) (`6.6` plain, `6.6-sukisu` SukiSU Nova) |
 | `vendor/xiaomi/piano` | [vendor](https://github.com/xiaomi-pad-8-pro-development/android_vendor_xiaomi_piano) |
 | `hardware/xiaomi` | [LineageOS](https://github.com/LineageOS/android_hardware_xiaomi) |
 | `hardware/qcom-caf/thermal` | [thermal HAL](https://github.com/xiaomi-pad-8-pro-development/android_hardware_qcom_thermal) |
