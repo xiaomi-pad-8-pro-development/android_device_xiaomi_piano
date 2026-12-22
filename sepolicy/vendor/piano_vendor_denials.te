@@ -49,7 +49,6 @@ allow vendor_hal_perf_default hal_camera_default:dir { search };
 allow vendor_hal_perf_default hal_camera_default:file { open read };
 allow vendor_hal_perf_default vendor_hal_poweroptservice_qti:file { open read };
 allow vendor_hal_weaver_default tee_device:chr_file { ioctl open read write };
-allow vendor_sensors vendor_sysfs_displayfeature:file { getattr open };
 
 # Probes that need no access.
 dontaudit hal_hypsys_vendor init:unix_stream_socket connectto;

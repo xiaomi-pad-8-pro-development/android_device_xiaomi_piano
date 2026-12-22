@@ -14,7 +14,6 @@ allow slad self:udp_socket { connect create getattr };
 allow slad sla_data_file:dir { add_name create read remove_name search unlink write };
 allow slad sla_data_file:dir create_dir_perms;
 allow slad sla_data_file:file create_file_perms;
-allow slad sla_data_file:file rw_file_perms;
 allow slad socket_device:dir write;
 allow slad socket_device:dir remove_name;
 allow slad socket_device:dir add_name;

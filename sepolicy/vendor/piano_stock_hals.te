@@ -1,5 +1,4 @@
 # Stock (Global 304) rules for the camera and audio HALs.
-allow hal_audio_default audio_socket:sock_file { ioctl read write getattr lock append map open watch watch_reads };
 allow hal_audio_default audioserver:fifo_file { write };
 allow hal_audio_default ctl_start_prop:file { read getattr map open };
 allow hal_audio_default ctl_start_prop:property_service { set };
@@ -19,7 +18,6 @@ allow hal_audio_default self:cap_userns { sys_nice };
 allow hal_audio_default self:capability { sys_nice };
 allow hal_audio_default self:qipcrtr_socket { read write create getattr setattr lock append map bind connect getopt setopt shutdown };
 binder_call(hal_audio_default, servicemanager)
-allow hal_audio_default sysfs:file { ioctl read write getattr lock append map open watch watch_reads };
 allow hal_audio_default vendor_agm_device:chr_file { ioctl read write getattr lock append map open watch watch_reads };
 allow hal_audio_default vendor_audio_cloud_ctrl_mi_prop:file { read getattr map open };
 allow hal_audio_default vendor_audio_cloud_ctrl_mi_prop:property_service { set };
@@ -28,10 +26,6 @@ allow hal_audio_default vendor_audio_data_file:file { ioctl read write create ge
 allow hal_audio_default vendor_audio_prop:property_service { set };
 allow hal_audio_default vendor_dmabuf_audio_ml_heap_device:chr_file { ioctl read getattr lock map open watch watch_reads };
 allow hal_audio_default vendor_dmabuf_system_uncached_heap_device:chr_file { ioctl read getattr lock map open watch watch_reads };
-allow hal_audio_default vendor_persist_audio_file:dir { ioctl read getattr lock open watch watch_reads search };
-allow hal_audio_default vendor_persist_audio_file:dir { ioctl read write getattr lock open watch watch_reads add_name remove_name search };
-allow hal_audio_default vendor_persist_audio_file:file { ioctl read getattr lock map open watch watch_reads };
-allow hal_audio_default vendor_persist_audio_file:file { ioctl read write create getattr lock append map open watch watch_reads };
 allow hal_audio_default vendor_persist_audio_file:lnk_file { ioctl read getattr lock map open watch watch_reads };
 binder_call(hal_audio_default, vendor_qccvendor)
 allow hal_audio_default vendor_qccvendor:fd { use };
@@ -77,7 +71,6 @@ allow hal_camera_default hwservicemanager_prop:file { read getattr map open };
 allow hal_camera_default init:unix_stream_socket { connectto };
 allow hal_camera_default kernel:system { syslog_read };
 allow hal_camera_default kmsg_device:chr_file { read getattr open };
-allow hal_camera_default migt_dev:chr_file { ioctl read write getattr lock append map open watch watch_reads };
 allow hal_camera_default mnt_vendor_file:dir { ioctl read getattr lock open watch watch_reads search };
 allow hal_camera_default mnt_vendor_file:file { ioctl read getattr lock map open watch watch_reads };
 allow hal_camera_default mnt_vendor_file:lnk_file { ioctl read getattr lock map open watch watch_reads };
@@ -95,10 +88,6 @@ allow hal_camera_default self:capability2 { block_suspend };
 allow hal_camera_default self:perf_event { open cpu kernel write };
 allow hal_camera_default self:process { execmem };
 binder_call(hal_camera_default, servicemanager)
-allow hal_camera_default sys_thermal_flash_state:file { write getattr };
-allow hal_camera_default sys_thermal_flash_state:file { write lock append map open };
-allow hal_camera_default sys_thermal_torch_real_level:file { write getattr };
-allow hal_camera_default sys_thermal_torch_real_level:file { write lock append map open };
 allow hal_camera_default sysfs:file { ioctl read getattr lock map open watch watch_reads };
 allow hal_camera_default sysfs:file { read write open };
 allow hal_camera_default sysfs_wake_lock:file { ioctl read write getattr lock append map open watch watch_reads };
@@ -111,7 +100,6 @@ binder_call(hal_camera_default, system_suspend_server)
 allow hal_camera_default system_suspend_server:fd { use };
 allow hal_camera_default tee_device:chr_file { ioctl read write getattr lock append map open watch watch_reads };
 allow hal_camera_default tmpfs:file { read write getattr };
-allow hal_camera_default vendor_bsp_data_log_file:file { read write create getattr setattr append open };
 allow hal_camera_default vendor_camera_p3enable_prop:file { read getattr map open };
 allow hal_camera_default vendor_camera_p3enable_prop:property_service { set };
 allow hal_camera_default vendor_camera_xdrversion_prop:file { read getattr map open };
@@ -131,8 +119,6 @@ allow hal_camera_default vendor_ssgtzd_socket:sock_file { write };
 allow hal_camera_default vendor_sys_nonsp_comp:file { ioctl read getattr lock map open watch watch_reads };
 allow hal_camera_default vendor_sys_sp_comp:file { ioctl read getattr lock map open watch watch_reads };
 allow hal_camera_default vendor_sysfs_battery_supply:dir { search };
-allow hal_camera_default vendor_sysfs_battery_supply:file { getattr };
-allow hal_camera_default vendor_sysfs_battery_supply:file { open };
 allow hal_camera_default vendor_sysfs_battery_supply:file { read getattr open };
 allow hal_camera_default vendor_sysfs_camera:file { ioctl read getattr lock map open watch watch_reads };
 allow hal_camera_default vendor_sysfs_camera:file { write lock append map open };
