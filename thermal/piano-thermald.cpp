@@ -196,6 +196,7 @@ class Daemon {
 
     std::vector<Rule> normal_rules_;
     std::string profile_;
+    std::string rejected_;  // the last profile that could not be used
     std::map<std::string, std::string> zones_ = ScanByType("thermal_zone");
     std::map<std::string, std::string> coolers_ = ScanByType("cooling_device");
     std::map<std::string, std::map<std::string, std::string>> device_map_;
@@ -266,6 +267,9 @@ void Daemon::CheckProfile() {
     std::string want = GetProperty(kProfileProp, "");
     if (want == "normal") want.clear();
     if (want == profile_) return;
+    // Say once that a profile cannot be used, not on every tick.
+    if (!want.empty() && want == rejected_) return;
+    rejected_ = want;
 
     std::vector<Rule> rules;
     if (want.empty()) {
@@ -291,6 +295,7 @@ void Daemon::CheckProfile() {
     }
     LOG(INFO) << "Profile " << (profile_.empty() ? "normal" : profile_) << " -> "
               << (want.empty() ? "normal" : want) << ", " << rules.size() << " rules";
+    rejected_.clear();
     profile_ = want;
     rules_ = rules;
     applied_.clear();
