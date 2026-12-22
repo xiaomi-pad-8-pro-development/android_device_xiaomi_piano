@@ -57,6 +57,7 @@ while [ "$(getprop persist.vendor.piano.free_pps)" != 0 ]; do
         fi
         ;;
     esac
-    # Nothing left to do after giving up but to notice the unplug.
-    if [ $state = skip ]; then sleep 15; else sleep 2; fi
+    # Only a kept trial needs looking after. Otherwise wait for a PPS charger
+    # or the unplug.
+    if [ $state = keep ]; then sleep 5; else sleep 15; fi
 done
