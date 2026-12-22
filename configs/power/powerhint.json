@@ -105,18 +105,20 @@
             "Name": "CPULittleSmartFreq",
             "Path": "/proc/sys/walt/cluster0/smart_freq/ipc_freq_levels",
             "Values": [
-                "2147483647 2147483647 2147483647 2147483647 2147483647"
+                "2147483647 2147483647 2147483647 2147483647 2147483647",
+                "2400000 2400000 2700000 3000000 2147483647"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 1,
             "ResetOnInit": true
         },
         {
             "Name": "CPUBigSmartFreq",
             "Path": "/proc/sys/walt/cluster1/smart_freq/ipc_freq_levels",
             "Values": [
-                "2147483647 2147483647 2147483647 2147483647 2147483647"
+                "2147483647 2147483647 2147483647 2147483647 2147483647",
+                "3513600 3800000 4100000 4200000 2147483647"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 1,
             "ResetOnInit": true
         },
         {
@@ -304,6 +306,18 @@
             "Duration": 0
         },
         {
+            "PowerHint": "INTERACTION",
+            "Node": "CPULittleSmartFreq",
+            "Value": "2147483647 2147483647 2147483647 2147483647 2147483647",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUBigSmartFreq",
+            "Value": "2147483647 2147483647 2147483647 2147483647 2147483647",
+            "Duration": 0
+        },
+        {
             "PowerHint": "LAUNCH",
             "Node": "SchedBoost",
             "Value": "5",
@@ -350,6 +364,42 @@
             "Node": "GPUMinPwrLevel",
             "Value": "9",
             "Duration": 1500
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPULittleSmartFreq",
+            "Value": "2147483647 2147483647 2147483647 2147483647 2147483647",
+            "Duration": 1500
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "CPUBigSmartFreq",
+            "Value": "2147483647 2147483647 2147483647 2147483647 2147483647",
+            "Duration": 1500
+        },
+        {
+            "PowerHint": "GAME",
+            "Node": "CPULittleSmartFreq",
+            "Value": "2147483647 2147483647 2147483647 2147483647 2147483647",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "GAME",
+            "Node": "CPUBigSmartFreq",
+            "Value": "2147483647 2147483647 2147483647 2147483647 2147483647",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "GAME_LOADING",
+            "Node": "CPULittleSmartFreq",
+            "Value": "2147483647 2147483647 2147483647 2147483647 2147483647",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "GAME_LOADING",
+            "Node": "CPUBigSmartFreq",
+            "Value": "2147483647 2147483647 2147483647 2147483647 2147483647",
+            "Duration": 0
         },
         {
             "PowerHint": "GAME_LOADING",
