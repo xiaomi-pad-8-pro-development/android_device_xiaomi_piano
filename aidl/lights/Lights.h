@@ -79,7 +79,7 @@ class Lights : public BnLights {
     private:
       std::vector<HwLight> mAvailableLights;
       int setRgbLedsParams(const HwLightState& state);
-      bool mBatteryNotification;
+      bool mBatteryNotification = false;
       bool mLedDetected;
       enum mPpgModeType {
         PPG_NONE = 1,
