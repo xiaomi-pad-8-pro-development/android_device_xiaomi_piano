@@ -68,8 +68,9 @@ on boot
     chown system system /sys/class/touch/touch_dev/double_tap
     chmod 0664 /sys/class/touch/touch_dev/double_tap
 
-on property:sys.boot_completed=1
-    # Start processing power hints once boot is done.
+# kernel-post-boot also starts on boot_completed and writes nodes the power HAL
+# manages. Its last line sets vendor.post_boot.parsed; start the hints after it.
+on property:sys.boot_completed=1 && property:vendor.post_boot.parsed=1
     setprop vendor.powerhal.init 1
 
 on boot
