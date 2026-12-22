@@ -1,13 +1,17 @@
-# Open replacement for mi_thermald. It only logs what it would set until
-# vendor.piano.thermald.active is true; see docs/XIAOMI_CONFIGS.md.
+# Open replacement for mi_thermald, started when vendor.piano.thermald.active
+# is true. "start piano-thermald" without it only logs what it would set; see
+# docs/XIAOMI_CONFIGS.md.
 service piano-thermald /vendor/bin/piano-thermald
     class main
     user root
     group system
+    disabled
 
 # Hand thermal control to piano-thermald.
 on property:vendor.piano.thermald.active=true
     stop mi_thermald
+    start piano-thermald
 
 on property:vendor.piano.thermald.active=false
+    stop piano-thermald
     start mi_thermald

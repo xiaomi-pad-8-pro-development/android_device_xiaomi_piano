@@ -106,8 +106,8 @@ thermistors):
 | `SS-CPU6` (cores 6-7) | 34 °C | 2.65 GHz, down to 1.02 GHz at 44 °C |
 | `MONITOR-GPU`, `MONITOR-BAT`, `MONITOR-BCL` | per rule | GPU, charge current, battery current limit |
 
-Status: `piano-thermald` (`thermal/`) runs next to `mi_thermald` in shadow
-mode: it reads the same rules and device map and logs what it would set. A
+Status: `piano-thermald` (`thermal/`) is not started by default. As root,
+`start piano-thermald` runs it next to `mi_thermald` in shadow mode: it reads the same rules and device map and logs what it would set. A
 host test against a fake sysfs tree steps through the `thermal-normal` trips
 and clears as expected (for example `cpu0` 2.75 GHz down to 749 MHz and back).
 To hand over control, compare its log with the stock daemon on the device,

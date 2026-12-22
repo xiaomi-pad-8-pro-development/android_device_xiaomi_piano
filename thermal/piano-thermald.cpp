@@ -19,7 +19,8 @@
  * drive one device; select_higher picks the winner, CPU caps take the lowest.
  *
  * Until vendor.piano.thermald.active is true the daemon only logs what it
- * would set, so it can run next to mi_thermald and be compared.
+ * would set. It is not started then; start it by hand to compare it with
+ * mi_thermald.
  * See docs/XIAOMI_CONFIGS.md.
  */
 
@@ -382,6 +383,8 @@ void Daemon::Tick() {
 void Daemon::Apply() {
     // Collect every rule's request per device, then pick the winner.
     std::map<std::string, std::vector<long>> requests;
+    // Devices only an earlier profile used have no rule now; reset them.
+    for (const auto& entry : devices_) requests[entry.first];
     for (const Rule& r : rules_) {
         for (size_t i = 0; i < r.devices.size(); i++) {
             requests[r.devices[i]];  // keep idle devices so they return to default
