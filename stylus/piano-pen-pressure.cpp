@@ -201,8 +201,8 @@ void runReader(const std::string& node, TouchFeatureClient& client) {
     uint64_t failures = 0;
 
     while (gRunning.load()) {
-        int rc = poll(&pfd, 1, 250);
-        if (rc == 0) continue;
+        // SIGTERM and removing the pen both end the wait.
+        int rc = poll(&pfd, 1, -1);
         if (rc < 0) {
             if (errno == EINTR) continue;
             break;
