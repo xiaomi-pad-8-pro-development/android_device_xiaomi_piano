@@ -21,7 +21,7 @@
 
     <!-- Keep the currently displayed angle when rotation is locked from
          Quick Settings, Android Settings or LineageParts. The platform default
-         otherwise snaps to the tablet's natural (landscape) orientation. Do
+         otherwise snaps to the tablet's natural (portrait) orientation. Do
          not change config_allowAllRotations: that affects auto-rotate modes. -->
     <bool name="config_useCurrentRotationOnRotationLockChange">true</bool>
 

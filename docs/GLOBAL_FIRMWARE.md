@@ -8,9 +8,9 @@ Both boot and vendor report the November 1, 2026 security patch.
 
 The ROM includes the Global boot chain and `countrycode.img`. The latter
 contains `global` and is covered by AVB. Xiaomi identifies this package as
-`piano_global` for model `25091RP04G`. Compatibility with China hardware
-has not been established. Keep the China baseline available for those devices
-until the region and bootloader requirements have been validated.
+`piano_global` for model `25091RP04G`. A China model
+with an unlocked bootloader runs this Global firmware and the ROM built on it.
+That was checked on one tablet. Never lock the bootloader on such a mix.
 
 ## Changes from OS4.0.6.0.XPYCNXM
 
