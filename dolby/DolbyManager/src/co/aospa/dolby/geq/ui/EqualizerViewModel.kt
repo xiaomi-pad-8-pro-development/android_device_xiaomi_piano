@@ -115,7 +115,9 @@ class EqualizerViewModel(
     // Returns string containing the error message if it failed, otherwise null
     private fun validatePresetName(name: String): PresetNameValidationError? {
         // Ensure we don't have another preset with the same name
-        return if (
+        return if (name.isBlank()) {
+            PresetNameValidationError.NAME_EMPTY
+        } else if (
             _presets.value
             .any { it.name.equals(name.trim(), ignoreCase = true) }
         ) {
