@@ -291,18 +291,21 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/idc/Vendor_15d9_Product_00a3.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/Vendor_15d9_Product_00a3.idc \
     $(LOCAL_PATH)/configs/keylayout/Vendor_15d9_Product_00a3.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Vendor_15d9_Product_00a3.kl
 
-# Focus Pen Pro (5081) and Focus Pen (4d80, 3280): their gesture buttons map
+# Focus Pen Pro (5081, 3281) and Focus Pen (4d80, 3280): their gesture buttons map
 # to BUTTON_6-10 like stock, must not type characters and must not wake the
 # tablet.
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/idc/Vendor_0022_Product_4d80.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/Vendor_0022_Product_3280.idc \
     $(LOCAL_PATH)/configs/idc/Vendor_0022_Product_4d80.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/Vendor_0022_Product_4d80.idc \
+    $(LOCAL_PATH)/configs/idc/Vendor_0022_Product_5081.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/Vendor_0022_Product_3281.idc \
     $(LOCAL_PATH)/configs/idc/Vendor_0022_Product_5081.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/Vendor_0022_Product_5081.idc \
     $(LOCAL_PATH)/configs/keylayout/Vendor_0022_Product_3280.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Vendor_0022_Product_3280.kl \
     $(LOCAL_PATH)/configs/keylayout/Vendor_0022_Product_4d80.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Vendor_0022_Product_4d80.kl \
+    $(LOCAL_PATH)/configs/keylayout/Vendor_0022_Product_5081.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Vendor_0022_Product_3281.kl \
     $(LOCAL_PATH)/configs/keylayout/Vendor_0022_Product_5081.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Vendor_0022_Product_5081.kl \
     $(LOCAL_PATH)/configs/keychars/Vendor_0022_Product_4d80.kcm:$(TARGET_COPY_OUT_VENDOR)/usr/keychars/Vendor_0022_Product_3280.kcm \
     $(LOCAL_PATH)/configs/keychars/Vendor_0022_Product_4d80.kcm:$(TARGET_COPY_OUT_VENDOR)/usr/keychars/Vendor_0022_Product_4d80.kcm \
+    $(LOCAL_PATH)/configs/keychars/Vendor_0022_Product_5081.kcm:$(TARGET_COPY_OUT_VENDOR)/usr/keychars/Vendor_0022_Product_3281.kcm \
     $(LOCAL_PATH)/configs/keychars/Vendor_0022_Product_5081.kcm:$(TARGET_COPY_OUT_VENDOR)/usr/keychars/Vendor_0022_Product_5081.kcm
 
 # Pen tap on the dark screen wakes the tablet for a quick note, like stock.

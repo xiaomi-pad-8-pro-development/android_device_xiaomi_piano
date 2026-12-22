@@ -83,7 +83,7 @@ def check_peripherals(root):
     make = (DEVICE / 'device.mk').read_text()
     copies = dict((dest, DEVICE / src) for src, dest in re.findall(
         r'\$\(LOCAL_PATH\)/(configs/\S+?):\$\(TARGET_COPY_OUT_VENDOR\)/usr/(\S+)', make))
-    for product in ('3280', '4d80', '5081'):
+    for product in ('3280', '3281', '4d80', '5081'):
         name = f'Vendor_0022_Product_{product}'
         layout = copies[f'keylayout/{name}.kl'].read_text()
         chars = copies[f'keychars/{name}.kcm'].read_text()
