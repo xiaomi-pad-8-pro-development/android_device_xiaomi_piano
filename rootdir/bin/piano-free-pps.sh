@@ -57,5 +57,6 @@ while [ "$(getprop persist.vendor.piano.free_pps)" != 0 ]; do
         fi
         ;;
     esac
-    sleep 2
+    # Nothing left to do after giving up but to notice the unplug.
+    if [ $state = skip ]; then sleep 15; else sleep 2; fi
 done
