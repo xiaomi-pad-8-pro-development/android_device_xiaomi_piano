@@ -1,0 +1,5 @@
+;; Ignore device-specific public types for older vendor compatibility
+(typeattributeset new_objects (new_objects
+    midevauth_app
+    piano_thermald_profile_prop
+))
